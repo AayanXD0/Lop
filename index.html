@@ -11,6 +11,8 @@
   <style>
     :root {
       color-scheme: dark;
+      --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-gentle: cubic-bezier(0.25, 0.8, 0.25, 1);
     }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -19,148 +21,86 @@
       overflow-x: hidden;
     }
 
-    /* Smooth, soft motion curve tokens */
-    :root {
-      --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-gentle: cubic-bezier(0.25, 0.8, 0.25, 1);
-    }
-
     @keyframes soft-view-enter {
-      0% {
-        opacity: 0;
-        transform: translateY(12px) scale(0.992);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(12px) scale(0.992); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes soft-row-wave {
-      0% {
-        opacity: 0;
-        transform: translateY(10px) scale(0.988);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(10px) scale(0.988); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes soft-ambient-float {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-4px);
-      }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
     }
 
     @keyframes soft-glow-breathe {
-      0%, 100% {
-        opacity: 0.72;
-        transform: scale(1);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.04);
-      }
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.04); }
     }
 
     @keyframes soft-modal-pop {
-      0% {
-        opacity: 0;
-        transform: translateY(18px) scale(0.94);
-        filter: blur(4px);
-      }
-      65% {
-        opacity: 1;
-        transform: translateY(-2px) scale(1.012);
-        filter: blur(0);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-      }
+      0% { opacity: 0; transform: translateY(18px) scale(0.94); filter: blur(4px); }
+      65% { opacity: 1; transform: translateY(-2px) scale(1.012); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
 
     @keyframes modal-backdrop-fade {
-      0% {
-        opacity: 0;
-        backdrop-filter: blur(0px);
-      }
-      100% {
-        opacity: 1;
-        backdrop-filter: blur(6px);
-      }
+      0% { opacity: 0; backdrop-filter: blur(0px); }
+      100% { opacity: 1; backdrop-filter: blur(6px); }
     }
 
     @keyframes landing-curtain-reveal {
-      0% {
-        opacity: 0;
-        transform: translateY(22px) scale(0.985);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(22px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes hero-stagger-up {
-      0% {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes ambient-orb-drift {
-      0%, 100% {
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-      50% {
-        transform: translate3d(18px, -14px, 0) scale(1.08);
-      }
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(18px, -14px, 0) scale(1.08); }
     }
 
     @keyframes toast-slide-spring {
-      0% {
-        opacity: 0;
-        transform: translateY(16px) scale(0.94);
-      }
-      70% {
-        opacity: 1;
-        transform: translateY(-2px) scale(1.01);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(16px) scale(0.94); }
+      70% { opacity: 1; transform: translateY(-2px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes owner-tab-slide {
-      0% {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
-    .view-soft-enter {
-      animation: soft-view-enter 0.52s var(--ease-soft) both;
+    @keyframes podium-glint {
+      0% { transform: translateX(-140%) skewX(-24deg); }
+      45%, 100% { transform: translateX(260%) skewX(-24deg); }
     }
 
-    .landing-entrance {
-      animation: landing-curtain-reveal 0.65s var(--ease-soft) both;
+    @keyframes rankup-card-in {
+      0% { opacity: 0; transform: translateY(18px) scale(0.94); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
 
+    @keyframes rankup-glow-pulse {
+      0%, 100% { box-shadow: 0 0 36px rgba(251, 191, 36, 0.22), 0 24px 60px rgba(0, 0, 0, 0.78); }
+      50% { box-shadow: 0 0 56px rgba(251, 191, 36, 0.38), 0 24px 60px rgba(0, 0, 0, 0.82); }
+    }
+
+    @keyframes rank-badge-pop {
+      0% { transform: scale(0.84); opacity: 0.4; }
+      60% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .view-soft-enter { animation: soft-view-enter 0.52s var(--ease-soft) both; }
+    .landing-entrance { animation: landing-curtain-reveal 0.65s var(--ease-soft) both; }
     .hero-stagger-1 { animation: hero-stagger-up 0.55s var(--ease-soft) 0.06s both; }
     .hero-stagger-2 { animation: hero-stagger-up 0.55s var(--ease-soft) 0.14s both; }
     .hero-stagger-3 { animation: hero-stagger-up 0.55s var(--ease-soft) 0.22s both; }
@@ -172,25 +112,13 @@
       animation: soft-row-wave 0.46s var(--ease-soft) forwards;
     }
 
-    .soft-float-badge {
-      animation: soft-ambient-float 4.6s var(--ease-gentle) infinite;
-    }
+    .soft-float-badge { animation: soft-ambient-float 4.6s var(--ease-gentle) infinite; }
 
-    .soft-modal-enter {
-      animation: modal-backdrop-fade 0.26s var(--ease-gentle) both;
-    }
+    .soft-modal-enter { animation: modal-backdrop-fade 0.26s var(--ease-gentle) both; }
+    .soft-modal-enter > div { animation: soft-modal-pop 0.38s var(--ease-soft) both; }
 
-    .soft-modal-enter > div {
-      animation: soft-modal-pop 0.38s var(--ease-soft) both;
-    }
-
-    .toast-animate {
-      animation: toast-slide-spring 0.36s var(--ease-soft) both;
-    }
-
-    .owner-section-animate {
-      animation: owner-tab-slide 0.34s var(--ease-soft) both;
-    }
+    .toast-animate { animation: toast-slide-spring 0.36s var(--ease-soft) both; }
+    .owner-section-animate { animation: owner-tab-slide 0.34s var(--ease-soft) both; }
 
     .owner-pill-glow {
       transition: transform 0.22s var(--ease-soft), box-shadow 0.28s var(--ease-gentle), border-color 0.25s ease;
@@ -199,39 +127,19 @@
       transform: translateY(-1.5px);
       box-shadow: 0 8px 24px rgba(245, 158, 11, 0.26);
     }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .view-soft-enter {
-      animation: soft-view-enter 0.48s var(--ease-soft) both;
-    }
-
-    .row-soft-wave {
-      opacity: 0;
-      animation: soft-row-wave 0.46s var(--ease-soft) forwards;
-    }
-
-    .soft-float-badge {
-      animation: soft-ambient-float 4.6s var(--ease-gentle) infinite;
-    }
-
-    .soft-modal-enter > div {
-      animation: soft-modal-pop 0.32s var(--ease-soft) both;
-    }
 
     .ctiers-pixel-logo {
       image-rendering: pixelated;
       image-rendering: crisp-edges;
     }
+
     .panel-shell {
       background: linear-gradient(180deg, #0f141e 0%, #0b0f17 100%);
       border: 1px solid rgba(51, 65, 85, 0.45);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       transition: border-color 0.35s var(--ease-gentle), box-shadow 0.4s var(--ease-gentle), transform 0.35s var(--ease-soft);
     }
+
     .row-card {
       background: linear-gradient(90deg, rgba(24, 32, 46, 0.9) 0%, rgba(18, 24, 36, 0.92) 55%, rgba(15, 20, 30, 0.95) 100%);
       border: 1px solid rgba(51, 65, 85, 0.35);
@@ -243,14 +151,8 @@
       background: linear-gradient(90deg, rgba(30, 41, 59, 0.95) 0%, rgba(22, 30, 45, 0.95) 55%, rgba(17, 23, 35, 0.98) 100%);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
-    @keyframes podium-glint {
-      0% { transform: translateX(-140%) skewX(-24deg); }
-      45%, 100% { transform: translateX(260%) skewX(-24deg); }
-    }
-    .podium-glint {
-      position: relative;
-      overflow: hidden;
-    }
+
+    .podium-glint { position: relative; overflow: hidden; }
     .podium-glint::after {
       content: "";
       position: absolute;
@@ -261,6 +163,7 @@
       animation: podium-glint 4.8s var(--ease-gentle) infinite;
       pointer-events: none;
     }
+
     .row-gold {
       background: linear-gradient(90deg, rgba(245, 158, 11, 0.28) 0%, rgba(180, 83, 9, 0.18) 38%, rgba(18, 24, 36, 0.95) 78%);
       border: 1px solid rgba(251, 191, 36, 0.62);
@@ -273,6 +176,7 @@
       background: linear-gradient(90deg, rgba(245, 158, 11, 0.34) 0%, rgba(180, 83, 9, 0.22) 40%, rgba(22, 30, 45, 0.98) 80%);
       box-shadow: 0 12px 32px rgba(245, 158, 11, 0.24);
     }
+
     .row-silver {
       background: linear-gradient(90deg, rgba(203, 213, 225, 0.24) 0%, rgba(100, 116, 139, 0.16) 38%, rgba(18, 24, 36, 0.95) 78%);
       border: 1px solid rgba(226, 232, 240, 0.52);
@@ -285,6 +189,7 @@
       background: linear-gradient(90deg, rgba(203, 213, 225, 0.30) 0%, rgba(100, 116, 139, 0.20) 40%, rgba(22, 30, 45, 0.98) 80%);
       box-shadow: 0 12px 28px rgba(148, 163, 184, 0.2);
     }
+
     .row-bronze {
       background: linear-gradient(90deg, rgba(217, 119, 6, 0.26) 0%, rgba(146, 64, 14, 0.17) 38%, rgba(18, 24, 36, 0.95) 78%);
       border: 1px solid rgba(245, 158, 11, 0.54);
@@ -297,29 +202,20 @@
       background: linear-gradient(90deg, rgba(217, 119, 6, 0.32) 0%, rgba(146, 64, 14, 0.21) 40%, rgba(22, 30, 45, 0.98) 80%);
       box-shadow: 0 12px 28px rgba(217, 119, 6, 0.22);
     }
+
     .podium-num-glow {
       color: #ffffff;
       text-shadow: 0 0 10px rgba(255, 255, 255, 0.72), 0 0 22px rgba(255, 255, 255, 0.35);
     }
-    @keyframes rankup-card-in {
-      0% { opacity: 0; transform: translateY(18px) scale(0.94); filter: blur(6px); }
-      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-    }
-    @keyframes rankup-glow-pulse {
-      0%, 100% { box-shadow: 0 0 36px rgba(251, 191, 36, 0.22), 0 24px 60px rgba(0, 0, 0, 0.78); }
-      50% { box-shadow: 0 0 56px rgba(251, 191, 36, 0.38), 0 24px 60px rgba(0, 0, 0, 0.82); }
-    }
-    @keyframes rank-badge-pop {
-      0% { transform: scale(0.84); opacity: 0.4; }
-      60% { transform: scale(1.08); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
+
     .rankup-card-animate {
       animation: rankup-card-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards, rankup-glow-pulse 3s ease-in-out infinite;
     }
+
     .rank-badge-pop {
       animation: rank-badge-pop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+
     .home-hero-glow {
       position: relative;
       background: radial-gradient(circle at 18% 22%, rgba(251, 191, 36, 0.12), transparent 52%),
@@ -344,20 +240,11 @@
         scroll-behavior: auto !important;
       }
     }
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0b0f17;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1e293b;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
-    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0f17; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
   </style>
   <script>
     window.handleLogoError = function (imgEl) {
@@ -380,20 +267,36 @@
         fallbackEl.classList.add('flex');
       }
     };
+
+    window.applyFacecardFallback = function (imgEl, username, size = 64) {
+      if (!imgEl) return;
+      const safeUser = encodeURIComponent((username || 'Steve').trim() || 'Steve');
+      const step = Number(imgEl.dataset.faceStep || '0');
+      if (step === 0) {
+        imgEl.dataset.faceStep = '1';
+        imgEl.src = `https://minotar.net/helm/${safeUser}/${size}.png`;
+      } else if (step === 1) {
+        imgEl.dataset.faceStep = '2';
+        imgEl.src = `https://crafatar.com/avatars/${safeUser}?size=${size}&overlay`;
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = `https://mc-heads.net/avatar/Steve/${size}`;
+      }
+    };
   </script>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+<body id="top" class="min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
 
-  <!-- 1. TOP NAVBAR -->
+  <!-- TOP NAVBAR -->
   <header class="relative w-full pt-5 pb-4 px-4 sm:px-6">
     <!-- Top-Left Corner Brand Logo -->
     <a
       id="brand-logo-link"
-      href="#top"
-      onclick="setActiveTab('Overall'); return false;"
+      href="/home"
+      onclick="openLandingHome(); return false;"
       class="absolute top-3 left-3 sm:left-6 z-30 inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-[#121824]/95 border border-slate-700/70 shadow-2xl shrink-0 select-none overflow-visible whitespace-nowrap"
       style="width: auto; max-width: none; min-width: max-content;"
-      aria-label="ONEMIRROR"
+      aria-label="Rix-Tiers"
     >
       <img
         id="brand-logo-img"
@@ -458,22 +361,22 @@
     <div class="max-w-[1160px] mx-auto flex flex-wrap items-center justify-between gap-4 pt-16 sm:pt-3 pl-0 sm:pl-44 pr-0 sm:pr-56">
       <div class="flex flex-wrap items-center gap-3 sm:gap-5 -ml-2 sm:-ml-5">
         <nav class="flex flex-wrap items-center gap-3.5 sm:gap-5 text-[13px] font-medium text-slate-400">
-          <button id="nav-home-btn" type="button" onclick="openLandingHome()" class="flex items-center gap-1.5 hover:text-slate-100 transition">
+          <button id="nav-home-btn" type="button" onclick="openLandingHome()" class="flex items-center gap-1.5 text-amber-300 font-semibold transition">
             <img src="https://mctiers.gg/nav_icons/home.svg" alt="Home" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
             <span style="display:none;">🏠</span>
             <span>Home</span>
           </button>
-          <button id="nav-rankings-btn" type="button" onclick="setActiveTab('Overall')" class="flex items-center gap-1.5 text-slate-100 font-semibold transition">
+          <button id="nav-rankings-btn" type="button" onclick="setActiveTab('Overall')" class="flex items-center gap-1.5 hover:text-slate-100 transition">
             <img src="https://mctiers.gg/nav_icons/rankings.svg" alt="Rankings" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
             <span style="display:none;">🏆</span>
             <span>Rankings</span>
           </button>
-          <button type="button" onclick="copyServerIp()" class="flex items-center gap-1.5 hover:text-slate-100 transition" title="Copy Server IP">
+          <button id="nav-serverip-btn" type="button" onclick="openServerIpPage()" class="flex items-center gap-1.5 hover:text-slate-100 transition">
             <img src="https://mctiers.gg/nav_icons/server.svg" alt="Server IP" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
             <span style="display:none;">🖥️</span>
             <span>Server IP</span>
           </button>
-          <button type="button" onclick="openInfoModal('events')" class="flex items-center gap-1.5 hover:text-slate-100 transition">
+          <button id="nav-events-btn" type="button" onclick="openEventsPage()" class="flex items-center gap-1.5 hover:text-slate-100 transition">
             <img src="https://mctiers.gg/nav_icons/events.svg" alt="Events" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
             <span style="display:none;">📅</span>
             <span>Events</span>
@@ -483,17 +386,15 @@
     </div>
   </header>
 
-  <!-- LANDING HOME PAGE VIEW -->
-  <section id="landing-home-section" class="hidden w-full px-4 sm:px-6 pb-16 flex-1">
+  <!-- LANDING HOME PAGE VIEW (/home) -->
+  <section id="landing-home-section" class="w-full px-4 sm:px-6 pb-16 flex-1">
     <div class="max-w-[1160px] mx-auto space-y-8">
-
-      <!-- 1. Hero + Top Players Podium + Server IP Status Strip -->
+      <!-- Hero + Top Players Podium + Server IP Status Strip -->
       <div class="panel-shell home-hero-glow landing-entrance rounded-2xl overflow-hidden relative">
         <div class="pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl" style="animation: ambient-orb-drift 9s ease-in-out infinite;"></div>
         <div class="pointer-events-none absolute -bottom-24 right-10 w-80 h-80 rounded-full bg-sky-500/10 blur-3xl" style="animation: ambient-orb-drift 11s ease-in-out infinite reverse;"></div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 sm:p-8 items-center">
-          <!-- Left Hero Column -->
           <div class="lg:col-span-6 text-left relative z-10">
             <div class="hero-stagger-1 soft-float-badge inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
               <span>⚔️</span>
@@ -585,7 +486,7 @@
             <span class="hidden sm:inline">Java 1.21 – 26.3 · Bedrock</span>
             <button
               type="button"
-              onclick="copyServerIp()"
+              onclick="openServerIpPage()"
               class="font-semibold text-slate-200 hover:text-amber-300 transition"
             >
               Server IP →
@@ -594,13 +495,13 @@
         </div>
       </div>
 
-      <!-- 2. Gamemodes Grid -->
+      <!-- Gamemodes Grid -->
       <div id="home-gamemodes">
         <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight mb-3.5">Gamemodes</h2>
         <div id="home-gamemodes-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5"></div>
       </div>
 
-      <!-- 3. Get Tier Tested (5-Step Guide) -->
+      <!-- Get Tier Tested (5-Step Guide) -->
       <div id="home-get-tested" class="panel-shell rounded-2xl p-6 sm:p-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-5">
@@ -619,7 +520,7 @@
               </button>
               <button
                 type="button"
-                onclick="openInfoModal('events')"
+                onclick="openEventsPage()"
                 class="px-3.5 py-2 rounded-xl bg-[#121927] hover:bg-[#192336] border border-slate-800 text-xs font-semibold text-slate-200 transition"
               >
                 Learn more →
@@ -652,7 +553,7 @@
         </div>
       </div>
 
-      <!-- 4. Tiers and Points + Titles Progression -->
+      <!-- Tiers and Points + Titles Progression -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="panel-shell rounded-2xl p-6">
           <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">Tiers and points</h2>
@@ -668,7 +569,6 @@
                 <span class="px-2 py-0.5 rounded bg-[#141c2c] border border-amber-400/25 text-amber-100">^ LT1 · 45 pts</span>
               </div>
             </div>
-
             <div class="px-4 py-3 rounded-xl bg-[#131c2d] border border-slate-700/60 flex items-center justify-between gap-2">
               <span class="text-xs sm:text-sm font-bold text-slate-200">🥈 Tier 2</span>
               <div class="flex items-center gap-1.5 text-[11px] font-semibold">
@@ -676,7 +576,6 @@
                 <span class="px-2 py-0.5 rounded bg-[#0e1522] border border-slate-700 text-slate-300">^ LT2 · 20 pts</span>
               </div>
             </div>
-
             <div class="px-4 py-3 rounded-xl bg-amber-700/15 border border-amber-600/35 flex items-center justify-between gap-2">
               <span class="text-xs sm:text-sm font-bold text-amber-200">🥉 Tier 3</span>
               <div class="flex items-center gap-1.5 text-[11px] font-semibold">
@@ -684,7 +583,6 @@
                 <span class="px-2 py-0.5 rounded bg-[#141c2c] border border-amber-600/25 text-amber-300">^ LT3 · 6 pts</span>
               </div>
             </div>
-
             <div class="px-4 py-3 rounded-xl bg-[#121928] border border-slate-800 flex items-center justify-between gap-2">
               <span class="text-xs sm:text-sm font-bold text-slate-300">Tier 4</span>
               <div class="flex items-center gap-1.5 text-[11px] font-semibold">
@@ -692,7 +590,6 @@
                 <span class="px-2 py-0.5 rounded bg-[#0d131f] border border-slate-800 text-slate-400">^ LT4 · 3 pts</span>
               </div>
             </div>
-
             <div class="px-4 py-3 rounded-xl bg-[#121928] border border-slate-800 flex items-center justify-between gap-2">
               <span class="text-xs sm:text-sm font-bold text-slate-300">Tier 5</span>
               <div class="flex items-center gap-1.5 text-[11px] font-semibold">
@@ -719,11 +616,8 @@
                 </span>
                 <span class="text-slate-400 text-[11px]">400+ points</span>
               </div>
-              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-                <div class="h-full w-full bg-gradient-to-r from-amber-500 to-yellow-300"></div>
-              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full w-full bg-gradient-to-r from-amber-500 to-yellow-300"></div></div>
             </div>
-
             <div>
               <div class="flex items-center justify-between text-xs font-bold mb-1">
                 <span class="text-amber-200 flex items-center gap-1.5">
@@ -733,11 +627,8 @@
                 </span>
                 <span class="text-slate-400 text-[11px]">250+ points</span>
               </div>
-              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-                <div class="h-full w-[78%] bg-gradient-to-r from-amber-500 to-amber-300"></div>
-              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full w-[78%] bg-gradient-to-r from-amber-500 to-amber-300"></div></div>
             </div>
-
             <div>
               <div class="flex items-center justify-between text-xs font-bold mb-1">
                 <span class="text-pink-300 flex items-center gap-1.5">
@@ -747,11 +638,8 @@
                 </span>
                 <span class="text-slate-400 text-[11px]">150+ points</span>
               </div>
-              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-                <div class="h-full w-[56%] bg-gradient-to-r from-pink-500 to-rose-300"></div>
-              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full w-[56%] bg-gradient-to-r from-pink-500 to-rose-300"></div></div>
             </div>
-
             <div>
               <div class="flex items-center justify-between text-xs font-bold mb-1">
                 <span class="text-sky-300 flex items-center gap-1.5">
@@ -761,11 +649,8 @@
                 </span>
                 <span class="text-slate-400 text-[11px]">75+ points</span>
               </div>
-              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-                <div class="h-full w-[38%] bg-gradient-to-r from-sky-500 to-cyan-300"></div>
-              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full w-[38%] bg-gradient-to-r from-sky-500 to-cyan-300"></div></div>
             </div>
-
             <div>
               <div class="flex items-center justify-between text-xs font-bold mb-1">
                 <span class="text-teal-300 flex items-center gap-1.5">
@@ -775,11 +660,8 @@
                 </span>
                 <span class="text-slate-400 text-[11px]">30+ points</span>
               </div>
-              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-                <div class="h-full w-[24%] bg-gradient-to-r from-teal-500 to-emerald-300"></div>
-              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full w-[24%] bg-gradient-to-r from-teal-500 to-emerald-300"></div></div>
             </div>
-
             <div>
               <div class="flex items-center justify-between text-xs font-bold mb-1">
                 <span class="text-emerald-300 flex items-center gap-1.5">
@@ -789,11 +671,8 @@
                 </span>
                 <span class="text-slate-400 text-[11px]">10+ points</span>
               </div>
-              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-                <div class="h-full w-[14%] bg-emerald-400"></div>
-              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full w-[14%] bg-emerald-400"></div></div>
             </div>
-
             <div>
               <div class="flex items-center justify-between text-xs font-bold mb-1">
                 <span class="text-slate-300 flex items-center gap-1.5">
@@ -803,19 +682,17 @@
                 </span>
                 <span class="text-slate-400 text-[11px]">Under 10 points</span>
               </div>
-              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-                <div class="h-full w-[8%] bg-slate-500"></div>
-              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full w-[8%] bg-slate-500"></div></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 5. Upcoming Events -->
+      <!-- Upcoming Events Preview -->
       <div id="home-events">
         <div class="flex items-center justify-between gap-2 mb-3.5">
           <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">Upcoming events</h2>
-          <button type="button" onclick="openInfoModal('events')" class="text-xs font-semibold text-slate-400 hover:text-white transition">
+          <button type="button" onclick="openEventsPage()" class="text-xs font-semibold text-slate-400 hover:text-white transition">
             All events →
           </button>
         </div>
@@ -823,7 +700,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           <button
             type="button"
-            onclick="openInfoModal('events')"
+            onclick="openEventsPage()"
             class="panel-shell rounded-2xl p-4 text-left flex items-stretch gap-4 hover:border-amber-400/50 transition"
           >
             <div class="w-16 rounded-xl bg-[#141d2e] border border-slate-700/70 flex flex-col items-center justify-center py-2 shrink-0">
@@ -844,15 +721,14 @@
         </div>
       </div>
 
-      <!-- 6. Frequently Asked Questions -->
+      <!-- Frequently Asked Questions -->
       <div id="home-faq">
         <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">Frequently asked questions</h2>
         <p class="text-xs text-slate-400 mt-0.5 mb-4">Quick answers about tiers, tier tests, points and the Rix-Tiers server.</p>
-
         <div id="home-faq-list" class="space-y-2.5"></div>
       </div>
 
-      <!-- 7. Still Have Questions Guides Box -->
+      <!-- Still Have Questions Guides Box -->
       <div class="panel-shell rounded-2xl p-6 sm:p-7">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div class="lg:col-span-5 flex items-start gap-3.5">
@@ -892,17 +768,12 @@
         </div>
       </div>
 
-      <!-- 8. Footer -->
+      <!-- Home Footer -->
       <footer class="pt-6 pb-4 border-t border-slate-800/80">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
           <div class="md:col-span-5">
             <div class="flex items-center gap-2.5">
-              <img
-                src="./onemirror"
-                alt="Rix-Tiers"
-                class="ctiers-pixel-logo h-7 w-auto object-contain"
-                onerror="handleLogoError(this);"
-              />
+              <img src="./onemirror" alt="Rix-Tiers" class="ctiers-pixel-logo h-7 w-auto object-contain" onerror="handleLogoError(this);" />
               <span class="text-lg font-black text-white">Rix-Tiers</span>
             </div>
             <p class="mt-2.5 text-xs text-slate-400 leading-relaxed max-w-xs">
@@ -921,60 +792,24 @@
 
           <div class="md:col-span-4">
             <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">RANKINGS</div>
-            <div id="footer-rankings-links" class="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs text-slate-300">
-              <button type="button" onclick="setActiveTab('Overall')" class="flex items-center gap-2 text-left hover:text-amber-300 transition">
-                <img src="https://mctiers.gg/nav_icons/rankings.svg" alt="Overall" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-                <span style="display:none;">🏆</span>
-                <span>Overall</span>
-              </button>
-              <button type="button" onclick="setActiveTab('Crystal')" class="flex items-center gap-2 text-left hover:text-amber-300 transition">
-                <img src="https://mctiers.gg/tier_icons/vanilla.svg" alt="Crystal" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-                <span style="display:none;">🔮</span>
-                <span>Crystal</span>
-              </button>
-              <button type="button" onclick="setActiveTab('UHC')" class="flex items-center gap-2 text-left hover:text-amber-300 transition">
-                <img src="https://mctiers.gg/tier_icons/uhc.svg" alt="UHC" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-                <span style="display:none;">🍎</span>
-                <span>UHC</span>
-              </button>
-              <button type="button" onclick="setActiveTab('Pot')" class="flex items-center gap-2 text-left hover:text-amber-300 transition">
-                <img src="https://mctiers.gg/tier_icons/pot.svg" alt="Pot" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-                <span style="display:none;">🧪</span>
-                <span>Pot</span>
-              </button>
-              <button type="button" onclick="setActiveTab('NethOP')" class="flex items-center gap-2 text-left hover:text-amber-300 transition">
-                <img src="https://mctiers.gg/tier_icons/nethop.svg" alt="NethOP" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-                <span style="display:none;">🔥</span>
-                <span>NethOP</span>
-              </button>
-              <button type="button" onclick="setActiveTab('SMP')" class="flex items-center gap-2 text-left hover:text-amber-300 transition">
-                <img src="https://mctiers.gg/tier_icons/smp.svg" alt="SMP" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-                <span style="display:none;">🌍</span>
-                <span>SMP</span>
-              </button>
-              <button type="button" onclick="setActiveTab('Sword')" class="flex items-center gap-2 text-left hover:text-amber-300 transition">
-                <img src="https://mctiers.gg/tier_icons/sword.svg" alt="Sword" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-                <span style="display:none;">⚔️</span>
-                <span>Sword</span>
-              </button>
-              <button type="button" onclick="setActiveTab('Axe')" class="flex items-center gap-2 text-left hover:text-amber-300 transition">
-                <img src="https://mctiers.gg/tier_icons/axe.svg" alt="Axe" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-                <span style="display:none;">🪓</span>
-                <span>Axe</span>
-              </button>
-              <button type="button" onclick="setActiveTab('Mace')" class="flex items-center gap-2 text-left hover:text-amber-300 transition">
-                <img src="https://mctiers.gg/tier_icons/mace.svg" alt="Mace" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-                <span style="display:none;">🔨</span>
-                <span>Mace</span>
-              </button>
+            <div class="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs text-slate-300">
+              <button type="button" onclick="setActiveTab('Overall')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/overall.svg" alt="Overall" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">🏆</span> <span>Overall</span></button>
+              <button type="button" onclick="setActiveTab('Crystal')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/vanilla.svg" alt="Crystal" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">🔮</span> <span>Crystal</span></button>
+              <button type="button" onclick="setActiveTab('UHC')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/uhc.svg" alt="UHC" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">🍎</span> <span>UHC</span></button>
+              <button type="button" onclick="setActiveTab('Pot')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/pot.svg" alt="Pot" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">🧪</span> <span>Pot</span></button>
+              <button type="button" onclick="setActiveTab('NethOP')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/nethop.svg" alt="NethOP" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">🔥</span> <span>NethOP</span></button>
+              <button type="button" onclick="setActiveTab('SMP')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/smp.svg" alt="SMP" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">🌍</span> <span>SMP</span></button>
+              <button type="button" onclick="setActiveTab('Sword')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/sword.svg" alt="Sword" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">⚔️</span> <span>Sword</span></button>
+              <button type="button" onclick="setActiveTab('Axe')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/axe.svg" alt="Axe" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">🪓</span> <span>Axe</span></button>
+              <button type="button" onclick="setActiveTab('Mace')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/mace.svg" alt="Mace" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">🔨</span> <span>Mace</span></button>
             </div>
           </div>
 
           <div class="md:col-span-3">
             <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">EXPLORE</div>
             <div class="flex flex-col space-y-2 text-xs text-slate-300">
-              <button type="button" onclick="copyServerIp()" class="text-left hover:text-amber-300 transition">Server IP</button>
-              <button type="button" onclick="openInfoModal('events')" class="text-left hover:text-amber-300 transition">Events</button>
+              <button type="button" onclick="openServerIpPage()" class="text-left hover:text-amber-300 transition">Server IP</button>
+              <button type="button" onclick="openEventsPage()" class="text-left hover:text-amber-300 transition">Events</button>
               <button type="button" onclick="openRanksModal()" class="text-left hover:text-amber-300 transition">Guides</button>
               <button type="button" onclick="scrollToHomeSection('home-faq')" class="text-left hover:text-amber-300 transition">FAQ</button>
             </div>
@@ -986,24 +821,22 @@
           <span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
         </div>
       </footer>
-
     </div>
   </section>
 
-  <!-- 2. GAMEMODE TAB BAR -->
-  <div id="gamemode-tabs-wrap" class="w-full px-4 sm:px-6 mb-4 mt-2">
+  <!-- GAMEMODE TAB BAR (/rankings) -->
+  <div id="gamemode-tabs-wrap" class="hidden w-full px-4 sm:px-6 mb-4 mt-2">
     <div class="max-w-[1160px] mx-auto flex items-center justify-start sm:justify-center overflow-x-auto pb-1.5 gap-1.5" id="gamemode-tabs"></div>
   </div>
 
-  <!-- 3. LEADERBOARD PANEL -->
-  <main id="leaderboard-main-section" class="w-full px-4 sm:px-6 pb-12 flex-1">
+  <!-- LEADERBOARD PANEL (/rankings) -->
+  <main id="leaderboard-main-section" class="hidden w-full px-4 sm:px-6 pb-12 flex-1">
     <section class="max-w-[1160px] mx-auto panel-shell rounded-2xl p-4 sm:p-6">
       <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-slate-800/80">
         <div>
           <h1 id="board-title" class="text-lg sm:text-xl font-extrabold text-white tracking-tight">Overall Minecraft PvP Rankings</h1>
-          <p id="board-subtitle" class="text-xs text-slate-400 mt-0.5">16,196 players ranked by points across 8 gamemodes</p>
+          <p id="board-subtitle" class="text-xs text-slate-400 mt-0.5">0 players ranked by points across 8 gamemodes</p>
 
-          <!-- Compact Search Player Box Under Overall Minecraft PvP Rankings -->
           <div class="relative w-48 sm:w-56 mt-2.5">
             <span class="pointer-events-none absolute inset-y-0 left-2.5 flex items-center text-[11px] text-slate-400">🔍</span>
             <input
@@ -1033,7 +866,13 @@
             class="px-3 py-1.5 rounded-lg bg-slate-700/60 hover:bg-slate-700/80 border border-slate-500/60 text-slate-100 font-semibold flex items-center gap-1.5 transition"
             title="View Ranks & Points Requirements"
           >
-            <span class="w-4 h-4 rounded-full bg-white text-slate-900 font-black text-[11px] leading-none flex items-center justify-center shrink-0">i</span>
+            <img
+              src="./140268-information.png"
+              alt="Info"
+              class="w-4 h-4 rounded-full object-cover shrink-0"
+              onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='inline-flex';"
+            />
+            <span style="display:none;" class="w-4 h-4 rounded-full bg-white text-slate-900 font-black text-[11px] leading-none items-center justify-center shrink-0">i</span>
             <span>Information</span>
           </button>
           <button
@@ -1065,7 +904,6 @@
         </div>
       </div>
 
-      <!-- Column Headers -->
       <div class="hidden sm:grid grid-cols-12 items-center px-4 pb-2.5 pt-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800/80">
         <div class="col-span-6 md:col-span-5 flex items-center gap-5">
           <span class="w-9">#</span>
@@ -1074,10 +912,8 @@
         <div class="col-span-6 md:col-span-7 text-center">TIERS</div>
       </div>
 
-      <!-- Leaderboard Rows -->
       <div id="leaderboard-rows" class="mt-2.5 space-y-2"></div>
 
-      <!-- Empty State -->
       <div id="empty-state" class="hidden py-14 text-center view-soft-enter">
         <div class="soft-float-badge inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-2xl mb-3">
           🏆
@@ -1096,8 +932,8 @@
           <button
             id="empty-add-player-btn"
             type="button"
-            onclick="canManagePlayers() ? openOwnerModal() : openLoginModal()"
-            class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-xs font-bold text-amber-200 transition"
+            onclick="if (canManagePlayers()) openOwnerModal();"
+            class="hidden px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-xs font-bold text-amber-200 transition"
           >
             + Add Players
           </button>
@@ -1106,7 +942,227 @@
     </section>
   </main>
 
-  <!-- Player Info Card Popup Modal (Appears on clicking a player's bar) -->
+  <!-- DEDICATED SERVER IP PAGE VIEW (/serverip) -->
+  <section id="serverip-page-section" class="hidden w-full px-4 sm:px-6 pb-16 flex-1">
+    <div class="max-w-[1040px] mx-auto space-y-6">
+      <div class="panel-shell rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-xl">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">— MINECRAFT SERVER</div>
+          <h1 class="mt-2 text-2xl sm:text-4xl font-black text-white tracking-tight">Rix-Tiers Server IP</h1>
+          <p class="mt-3 text-xs sm:text-sm text-slate-300/90 leading-relaxed">
+            The Rix-Tiers Minecraft server IP is <strong class="text-white home-server-ip-text">playmctiers.com</strong>. Java players can join on any version from 1.21 – 26.3, and Bedrock players can join on port 19132.
+          </p>
+          <div class="mt-5 flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onclick="copyServerIp()"
+              class="px-4 py-2.5 rounded-xl bg-[#141d2e] hover:bg-[#1c283e] border border-slate-700/80 text-xs sm:text-sm font-bold text-white inline-flex items-center gap-2.5 transition"
+            >
+              <span class="home-server-ip-text">playmctiers.com</span>
+              <span class="text-slate-400">⧉</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#0b1019] border border-slate-800/90 p-5 flex items-center gap-4 shrink-0">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-2xl">
+            🏆
+          </div>
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">SERVER STATUS</div>
+            <div class="mt-1 flex items-center gap-2 text-base font-extrabold text-emerald-400">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Online</span>
+            </div>
+            <div class="text-xs text-slate-400 mt-0.5">2,583 / 10,000 players online</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="panel-shell rounded-xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">SERVER ADDRESS</div>
+          <div class="mt-1 text-xs sm:text-sm font-extrabold text-white home-server-ip-text truncate">playmctiers.com</div>
+        </div>
+        <div class="panel-shell rounded-xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">JAVA EDITION</div>
+          <div class="mt-1 text-xs sm:text-sm font-extrabold text-white">1.21 – 26.3</div>
+        </div>
+        <div class="panel-shell rounded-xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">BEDROCK EDITION</div>
+          <div class="mt-1 text-xs sm:text-sm font-extrabold text-white">Port 19132</div>
+        </div>
+        <div class="panel-shell rounded-xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">TIER TESTS</div>
+          <div class="mt-1 text-xs sm:text-sm font-extrabold text-white">/tiertest</div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight mb-3.5">How to join the Rix-Tiers server</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="panel-shell rounded-2xl p-5 space-y-3">
+            <div class="flex items-center gap-2 text-sm font-extrabold text-white">
+              <span>☕</span>
+              <span>Java Edition</span>
+            </div>
+            <ol class="space-y-2.5 text-xs text-slate-300">
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-slate-800 text-white font-bold text-[11px] flex items-center justify-center shrink-0">1</span><span>Open Minecraft: Java Edition (any version from 1.21 – 26.3).</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-slate-800 text-white font-bold text-[11px] flex items-center justify-center shrink-0">2</span><span>Click Multiplayer, then Add Server.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-slate-800 text-white font-bold text-[11px] flex items-center justify-center shrink-0">3</span><span>Enter <strong class="text-white home-server-ip-text">playmctiers.com</strong> as the Server Address and click Done.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-slate-800 text-white font-bold text-[11px] flex items-center justify-center shrink-0">4</span><span>Select Rix-Tiers in the server list and click Join Server.</span></li>
+            </ol>
+          </div>
+
+          <div class="panel-shell rounded-2xl p-5 space-y-3">
+            <div class="flex items-center gap-2 text-sm font-extrabold text-white">
+              <span>🧱</span>
+              <span>Bedrock Edition</span>
+            </div>
+            <ol class="space-y-2.5 text-xs text-slate-300">
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-slate-800 text-white font-bold text-[11px] flex items-center justify-center shrink-0">1</span><span>Open Minecraft: Bedrock Edition and go to Play, then Servers.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-slate-800 text-white font-bold text-[11px] flex items-center justify-center shrink-0">2</span><span>Scroll down and tap Add Server.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-slate-800 text-white font-bold text-[11px] flex items-center justify-center shrink-0">3</span><span>Enter <strong class="text-white home-server-ip-text">playmctiers.com</strong> as the Server Address and <strong class="text-white">19132</strong> as the Port.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-slate-800 text-white font-bold text-[11px] flex items-center justify-center shrink-0">4</span><span>Save, then tap Rix-Tiers in your server list to join.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight text-center mb-4">Server questions</h2>
+        <div id="serverip-faq-list" class="space-y-2.5 max-w-3xl mx-auto"></div>
+      </div>
+
+      <div class="pt-2 flex justify-center">
+        <button
+          type="button"
+          onclick="setActiveTab('Overall')"
+          class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-xs sm:text-sm font-extrabold text-slate-950 shadow-lg inline-flex items-center gap-2 transition"
+        >
+          <span>Explore the rankings</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEDICATED EVENTS PAGE VIEW (/events) -->
+  <section id="events-page-section" class="hidden w-full px-4 sm:px-6 pb-16 flex-1">
+    <div class="max-w-[1040px] mx-auto space-y-6">
+      <div class="panel-shell rounded-2xl p-6 sm:p-8">
+        <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">Rix-Tiers Creator Series</h1>
+        <div class="mt-1 text-xs sm:text-sm font-bold text-amber-300">December 12–20, 2026</div>
+        <p class="mt-3 text-xs sm:text-sm text-slate-300/90 leading-relaxed max-w-3xl">
+          The Rix-Tiers Creator Series brings Minecraft creators together across eight events, from competitive PvP to building, speedrunning and a week-long SMP. Every event is hosted and run by the Rix-Tiers team, there's a prize pool for the top finishers, and creators keep full rights to everything they record or stream.
+        </p>
+
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          <a
+            href="https://discord.gg/mctiers"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-xs font-extrabold text-slate-950 transition"
+          >
+            Join the Discord
+          </a>
+          <div class="flex items-center gap-2 text-xs text-slate-300">
+            <span>Try the server:</span>
+            <button
+              type="button"
+              onclick="copyServerIp()"
+              class="px-3 py-1.5 rounded-xl bg-[#141d2e] hover:bg-[#1c283e] border border-slate-700/80 font-bold text-white inline-flex items-center gap-2 transition"
+            >
+              <span class="home-server-ip-text">playmctiers.com</span>
+              <span class="text-slate-400">⧉</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">ENTRIES CLOSE IN</div>
+          <div class="inline-flex items-center gap-2">
+            <div class="w-12 py-1.5 rounded-lg bg-[#141d2e] border border-slate-700/70 text-center">
+              <div id="cd-days" class="text-sm font-black text-white">04</div>
+              <div class="text-[9px] font-bold uppercase text-slate-400">DAYS</div>
+            </div>
+            <div class="w-12 py-1.5 rounded-lg bg-[#141d2e] border border-slate-700/70 text-center">
+              <div id="cd-hrs" class="text-sm font-black text-white">19</div>
+              <div class="text-[9px] font-bold uppercase text-slate-400">HRS</div>
+            </div>
+            <div class="w-12 py-1.5 rounded-lg bg-[#141d2e] border border-slate-700/70 text-center">
+              <div id="cd-min" class="text-sm font-black text-white">52</div>
+              <div class="text-[9px] font-bold uppercase text-slate-400">MIN</div>
+            </div>
+            <div class="w-12 py-1.5 rounded-lg bg-[#141d2e] border border-slate-700/70 text-center">
+              <div id="cd-sec" class="text-sm font-black text-white">25</div>
+              <div class="text-[9px] font-bold uppercase text-slate-400">SEC</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight mb-3">Key dates</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-1 border-t border-slate-800/80">
+          <div>
+            <div class="text-xs font-extrabold text-amber-300">Dec 4</div>
+            <div class="text-xs text-slate-400 mt-0.5">Entries close</div>
+          </div>
+          <div>
+            <div class="text-xs font-extrabold text-amber-300">Dec 10</div>
+            <div class="text-xs text-slate-400 mt-0.5">Brackets and teams published</div>
+          </div>
+          <div>
+            <div class="text-xs font-extrabold text-amber-300">Dec 12-20</div>
+            <div class="text-xs text-slate-400 mt-0.5">Events</div>
+          </div>
+          <div>
+            <div class="text-xs font-extrabold text-amber-300">Dec 20</div>
+            <div class="text-xs text-slate-400 mt-0.5">Creator Cup finale and awards</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-shell rounded-2xl p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight">Schedule</h2>
+        <p class="text-xs text-slate-400 mt-0.5 mb-4">Times are shown in your local time zone, with UTC next to them.</p>
+        <div id="events-schedule-rows" class="divide-y divide-slate-800/80 text-xs"></div>
+      </div>
+
+      <div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight mb-3.5">Events</h2>
+        <div id="events-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="panel-shell rounded-2xl p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight">How to join</h2>
+        <p class="text-xs sm:text-sm text-slate-300/90 mt-2 leading-relaxed">
+          Join the official Rix-Tiers Discord at <strong class="text-white">discord.gg/mctiers</strong> and confirm your entry by Friday, December 4. Want to try the server first? Hop on at <strong class="text-white home-server-ip-text">playmctiers.com</strong>. Prefer to cast instead of compete? Let us know on Discord.
+        </p>
+        <a
+          href="https://discord.gg/mctiers"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center px-4 py-2 rounded-xl bg-[#151e30] hover:bg-[#1e2a42] border border-slate-700/80 text-xs font-bold text-white transition"
+        >
+          Join the Discord
+        </a>
+      </div>
+
+      <div class="panel-shell rounded-2xl p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight">Prize pools</h2>
+        <p class="text-xs sm:text-sm text-slate-300/90 mt-2 leading-relaxed">
+          Every event has a prize pool for the top finishers. Prizes are split 50% / 30% / 20% between first, second and third place. UHC and Modded Mayhem prizes are per team. The Creator Cup is decided by combined results across every event.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHARED FOOTER FOR RANKINGS / SERVER IP / EVENTS VIEWS -->
+  <div id="shared-footer-mount" class="hidden w-full px-4 sm:px-6 pb-10"></div>
+
+  <!-- Player Info Card Popup Modal -->
   <div
     id="player-info-modal"
     onclick="if (event.target === this) closePlayerInfoModal();"
@@ -1200,7 +1256,7 @@
     class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-[#162032] border border-amber-400/40 text-xs font-medium text-slate-100 shadow-2xl toast-animate"
   ></div>
 
-  <!-- Ranks Modal (Shows points required for each rank & live player progress) -->
+  <!-- Ranks Modal -->
   <div id="ranks-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4 overflow-y-auto soft-modal-enter">
     <div class="w-full max-w-xl rounded-2xl bg-[#101622] border border-amber-500/40 p-5 shadow-2xl my-auto">
       <div class="flex items-center justify-between pb-3 border-b border-slate-800">
@@ -1225,22 +1281,6 @@
 
       <div class="mt-5 flex justify-end">
         <button type="button" onclick="closeRanksModal()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white">
-          Close
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Info Modal -->
-  <div id="info-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4 soft-modal-enter">
-    <div class="w-full max-w-lg rounded-2xl bg-[#101622] border border-slate-700/70 p-5 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-        <h2 id="info-modal-title" class="text-base font-bold text-white">Information</h2>
-        <button type="button" onclick="closeInfoModal()" class="text-slate-400 hover:text-white text-sm px-2 py-1">✕</button>
-      </div>
-      <div id="info-modal-body" class="mt-4 text-xs sm:text-sm text-slate-300 space-y-2.5 leading-relaxed"></div>
-      <div class="mt-5 flex justify-end">
-        <button type="button" onclick="closeInfoModal()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white">
           Close
         </button>
       </div>
@@ -1330,7 +1370,6 @@
         <button type="button" onclick="closeOwnerModal()" class="w-8 h-8 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white text-sm flex items-center justify-center transition">✕</button>
       </div>
 
-      <!-- Animated Owner Sub-Navigation Tabs -->
       <div id="owner-subtabs" class="mt-3.5 flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#0b101a] border border-slate-800/90">
         <button type="button" id="owner-tab-btn-players" onclick="switchOwnerPanelTab('players')" class="owner-pill-glow px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40 transition">
           ⚔️ Add / Edit Player
@@ -1343,10 +1382,8 @@
         </button>
       </div>
 
-      <!-- TAB 1: ADD / EDIT PLAYER WITH LIVE SKIN & RANK PREVIEW -->
       <div id="owner-tab-players" class="owner-section-animate">
         <form onsubmit="submitAddPlayer(event)" class="mt-4 space-y-4">
-          <!-- Live Player Preview Card -->
           <div class="p-3.5 rounded-xl bg-gradient-to-r from-[#151e30] to-[#101726] border border-slate-700/70 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
               <div class="w-12 h-12 rounded-xl overflow-hidden bg-[#0a0f18] border border-amber-400/40 shrink-0">
@@ -1405,38 +1442,17 @@
         </form>
       </div>
 
-      <!-- TAB 2: ROSTER, STAFF & LOCKED ACCOUNTS -->
       <div id="owner-tab-roster" class="hidden owner-section-animate space-y-4 mt-4">
-        <!-- Owner-Only Staff Management Section -->
         <div id="owner-staff-section" class="hidden">
           <div class="text-xs font-bold text-sky-300 mb-2">Add Staff Member (Can Add &amp; Update Players)</div>
           <form onsubmit="submitAddStaff(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
-            <input
-              id="owner-staff-username"
-              type="text"
-              required
-              maxlength="16"
-              placeholder="Staff MC Username"
-              class="h-9 px-3 rounded-lg bg-[#141b28] border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-400"
-            />
-            <input
-              id="owner-staff-passkey"
-              type="text"
-              minlength="4"
-              placeholder="Optional Passkey (locks MC name)"
-              class="h-9 px-3 rounded-lg bg-[#141b28] border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-400"
-            />
-            <button
-              type="submit"
-              class="h-9 px-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-xs font-extrabold text-slate-950 transition"
-            >
-              + Add Staff
-            </button>
+            <input id="owner-staff-username" type="text" required maxlength="16" placeholder="Staff MC Username" class="h-9 px-3 rounded-lg bg-[#141b28] border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-400" />
+            <input id="owner-staff-passkey" type="text" minlength="4" placeholder="Optional Passkey (locks MC name)" class="h-9 px-3 rounded-lg bg-[#141b28] border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-400" />
+            <button type="submit" class="h-9 px-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-xs font-extrabold text-slate-950 transition">+ Add Staff</button>
           </form>
           <div id="owner-staff-list" class="max-h-28 overflow-y-auto space-y-1.5 text-xs"></div>
         </div>
 
-        <!-- Remove Ranked Players List -->
         <div id="owner-remove-players-section" class="pt-3 border-t border-slate-800">
           <div class="flex items-center justify-between mb-2">
             <div class="text-xs font-bold text-slate-200">Ranked Players (Edit or Remove)</div>
@@ -1451,7 +1467,6 @@
         </div>
       </div>
 
-      <!-- TAB 3: Creuin A-Z Full System Test Lab -->
       <div id="owner-tab-testlab" class="hidden owner-section-animate mt-4">
         <div id="owner-test-lab-section">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
@@ -1462,11 +1477,7 @@
               </div>
               <p class="text-[11px] text-slate-400">Test rank-up popups, player info popups, audio sync, point upgrades, and full A–Z diagnostics.</p>
             </div>
-            <button
-              type="button"
-              onclick="runFullAZDiagnostics()"
-              class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-[11px] font-bold text-emerald-200 transition"
-            >
+            <button type="button" onclick="runFullAZDiagnostics()" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-[11px] font-bold text-emerald-200 transition">
               ▶ Run Full A–Z Diagnostic
             </button>
           </div>
@@ -1477,11 +1488,7 @@
               <input id="test-rankup-user" type="text" value="Creuin" placeholder="Username" class="h-8 px-2.5 rounded bg-[#0d131f] border border-slate-700 text-xs text-white" />
               <select id="test-rankup-from" class="h-8 px-2 rounded bg-[#0d131f] border border-slate-700 text-xs text-white"></select>
               <select id="test-rankup-to" class="h-8 px-2 rounded bg-[#0d131f] border border-slate-700 text-xs text-white"></select>
-              <button
-                type="button"
-                onclick="triggerTestRankUpFromLab()"
-                class="h-8 px-3 rounded bg-amber-500 hover:bg-amber-400 text-xs font-extrabold text-slate-950 transition"
-              >
+              <button type="button" onclick="triggerTestRankUpFromLab()" class="h-8 px-3 rounded bg-amber-500 hover:bg-amber-400 text-xs font-extrabold text-slate-950 transition">
                 ✨ Test Rank-Up
               </button>
             </div>
@@ -1489,7 +1496,7 @@
             <div class="flex flex-wrap gap-1.5 pt-1">
               <button type="button" onclick="testPointBoostOnPlayer()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200">⚡ Simulate +75 Pts Upgrade</button>
               <button type="button" onclick="testPlayerInfoCardPopup()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200">🪪 Test Info Card Popup</button>
-              <button type="button" onclick="playRankUpSyncedAudio(true)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200">🔊 Test Synced Audio</button>
+              <button type="button" onclick="playRankUpSyncedAudio()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200">🔊 Test Synced Audio</button>
               <button type="button" onclick="openRanksModal(state.currentUser?.username || 'Creuin')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200">🎖️ Test Ranks GUI</button>
               <button type="button" onclick="testAllGamemodeTabsCycle()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200">🎮 Cycle All Gamemodes</button>
               <button type="button" onclick="clearAllRankedPlayers()" class="px-2.5 py-1 rounded bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-[11px] font-semibold text-rose-300">↺ Keep Tierlist Empty</button>
@@ -1512,46 +1519,23 @@
 
       <div class="mt-4 flex flex-col items-center">
         <div class="w-16 h-16 rounded-2xl overflow-hidden border border-amber-400/50 bg-[#0d131f] shadow-lg">
-          <img
-            id="rankup-player-skin"
-            src="https://mc-heads.net/avatar/Steve/64"
-            alt="Player Skin"
-            class="ctiers-pixel-logo w-full h-full object-cover"
-          />
+          <img id="rankup-player-skin" src="https://mc-heads.net/avatar/Steve/64" alt="Player Skin" class="ctiers-pixel-logo w-full h-full object-cover" />
         </div>
         <div id="rankup-player-name" class="mt-2.5 text-lg font-black text-white">Player</div>
         <div id="rankup-points-label" class="text-xs text-slate-400 mt-0.5">0 Total Points</div>
       </div>
 
       <div class="mt-5 p-4 rounded-xl bg-[#0d131f]/90 border border-slate-800 flex items-center justify-center gap-3">
-        <div id="rankup-old-badge" class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-bold text-slate-300 transition-all duration-500">
-          Rookie
-        </div>
+        <div id="rankup-old-badge" class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-bold text-slate-300 transition-all duration-500">Rookie</div>
         <div id="rankup-arrow" class="text-amber-400 text-base font-black transition-transform duration-500">➜</div>
-        <div id="rankup-new-badge" class="px-3.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/60 text-xs sm:text-sm font-extrabold text-amber-200 shadow-md">
-          Combat Ace
-        </div>
+        <div id="rankup-new-badge" class="px-3.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/60 text-xs sm:text-sm font-extrabold text-amber-200 shadow-md">Combat Ace</div>
       </div>
 
-      <p id="rankup-status-subtext" class="mt-3 text-[11px] text-slate-400">
-        Reached the required point milestone!
-      </p>
+      <p id="rankup-status-subtext" class="mt-3 text-[11px] text-slate-400">Reached the required point milestone!</p>
 
       <div class="mt-5 flex items-center justify-center gap-2">
-        <button
-          type="button"
-          onclick="playRankUpSyncedAudio(true)"
-          class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition"
-        >
-          🔊 Replay Sound
-        </button>
-        <button
-          type="button"
-          onclick="closeRankUpPopup()"
-          class="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-extrabold text-slate-950 transition"
-        >
-          Awesome!
-        </button>
+        <button type="button" onclick="playRankUpSyncedAudio()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">🔊 Replay Sound</button>
+        <button type="button" onclick="closeRankUpPopup()" class="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-extrabold text-slate-950 transition">Awesome!</button>
       </div>
     </div>
   </div>
@@ -1581,12 +1565,7 @@
       site: {
         name: 'Rix-Tiers',
         logoUrl: './onemirror',
-        logoFallbackUrls: [
-          './onemirror.png',
-          './onemirror.svg',
-          './onemirror.webp',
-          './Ctiers-11-23-2026.png'
-        ],
+        logoFallbackUrls: ['./onemirror.png', './onemirror.svg', './onemirror.webp', './Ctiers-11-23-2026.png'],
         discordGifUrl: './72024-discord.gif',
         serverIp: 'playmctiers.com',
         discordUrl: 'https://discord.gg/mctiers',
@@ -1608,14 +1587,13 @@
         Mace: { url: 'https://mctiers.gg/tier_icons/mace.svg', key: 'Mace' }
       },
       overallGamemodeOrder: ['Sword', 'Axe', 'Pot', 'UHC', 'SMP', 'Mace', 'NethOP', 'Crystal'],
-      tierPoints: {
-        HT1: 60, LT1: 45, HT2: 30, LT2: 20, HT3: 10, LT3: 6, HT4: 4, LT4: 3, HT5: 2, LT5: 1
-      },
+      tierPoints: { HT1: 60, LT1: 45, HT2: 30, LT2: 20, HT3: 10, LT3: 6, HT4: 4, LT4: 3, HT5: 2, LT5: 1 },
       players: []
     };
 
     window.state = {
       config: JSON.parse(JSON.stringify(FALLBACK_CONFIG)),
+      activePage: 'home',
       activeTab: 'Overall',
       searchQuery: '',
       claimedAccounts: {},
@@ -1633,6 +1611,352 @@
       { name: 'Combat Grandmaster', minPoints: 400, icon: '👑', badgeUrl: 'https://mctiers.gg/titles/combat_grandmaster.webp', colorClass: 'text-yellow-200 border-yellow-400/70 bg-gradient-to-r from-amber-500/30 to-yellow-500/20' }
     ];
 
+    const TIER_STYLES = {
+      HT1: 'bg-amber-400/20 text-amber-300 border-amber-400/60',
+      LT1: 'bg-amber-500/15 text-amber-200 border-amber-500/40',
+      HT2: 'bg-sky-400/20 text-sky-300 border-sky-400/55',
+      LT2: 'bg-sky-500/15 text-sky-200 border-sky-500/35',
+      HT3: 'bg-emerald-400/20 text-emerald-300 border-emerald-400/55',
+      LT3: 'bg-emerald-500/15 text-emerald-200 border-emerald-500/35',
+      HT4: 'bg-indigo-400/20 text-indigo-300 border-indigo-400/50',
+      LT4: 'bg-indigo-500/15 text-indigo-200 border-indigo-500/35',
+      HT5: 'bg-slate-600/25 text-slate-300 border-slate-500/50',
+      LT5: 'bg-slate-700/25 text-slate-400 border-slate-600/45'
+    };
+
+    const MODE_EMOJIS = {
+      Overall: '🏆', LTMs: '✨', Crystal: '🔮', UHC: '🍎', Pot: '🧪',
+      NethOP: '🔥', SMP: '🌍', Sword: '⚔️', Axe: '🪓', Mace: '🔨'
+    };
+
+    const HOME_FAQ_ITEMS = [
+      { num: '01', q: 'What is Rix-Tiers?', a: 'Rix-Tiers is a Minecraft PvP tier list. It ranks players in eight gamemodes (Crystal, UHC, Pot, NethOP, SMP, Sword, Axe and Mace) from High Tier 1 to Low Tier 5, and combines those tiers into one overall leaderboard.' },
+      { num: '02', q: 'What do HT1, LT1 and the other tiers mean?', a: 'Tiers split into High (HT) and Low (LT) brackets from Tier 1 down to Tier 5. HT1 is the highest tier (60 points) and LT5 is the lowest ranked tier (1 point).' },
+      { num: '03', q: 'How do I get tier tested?', a: 'Join the Rix-Tiers server on Java (1.21 – 26.3) or Bedrock, type /tiertest, pick your gamemode and region, and fight an available tester.' },
+      { num: '04', q: 'How is the overall leaderboard calculated?', a: 'Your points across all eight gamemodes are added together. Higher total points move you up the Overall leaderboard.' },
+      { num: '05', q: 'What are titles like Combat Master?', a: 'Titles reflect your total points across gamemodes, scaling from Rookie (under 10 pts) up to Combat Grandmaster (400+ pts).' },
+      { num: '06', q: 'What does a retired tier mean?', a: 'A retired tier indicates a legacy or archived tier placement from a previous season or kit revision.' },
+      { num: '07', q: "How do I look up a player's tiers?", a: 'Switch to Rankings, type any player name into the Search player box or click a player card to open their full tier breakdown.' },
+      { num: '08', q: 'What is the Rix-Tiers server IP?', a: 'You can join using playmctiers.com on Java (1.21 – 26.3) or Bedrock.' },
+      { num: '09', q: 'Does Rix-Tiers run events?', a: 'Yes! Community clashes, brackets, and creator tournaments are posted in Events and Discord.' }
+    ];
+
+    const SERVERIP_FAQ_ITEMS = [
+      { num: '01', q: 'What is the Rix-Tiers server IP?', a: 'The server IP is playmctiers.com. Java Edition uses the default port 25565, so you don\'t need to add a port. On Bedrock Edition, use port 19132.' },
+      { num: '02', q: 'Which Minecraft versions can join?', a: 'Java Edition players on versions 1.21 through 26.3 can connect directly, along with supported Bedrock Edition clients.' },
+      { num: '03', q: 'Can I join from Bedrock Edition?', a: 'Yes! Add a server with address playmctiers.com and port 19132 to connect from Bedrock Edition.' },
+      { num: '04', q: 'Can I join on Xbox, PlayStation or Switch?', a: 'Console players can connect when using a supported Bedrock DNS/LAN bridge method pointing to playmctiers.com on port 19132.' },
+      { num: '05', q: "Why can't I connect?", a: 'Check that your Minecraft client version is supported (1.21 – 26.3), verify you entered playmctiers.com without typos, and confirm your connection is not blocked by a firewall.' }
+    ];
+
+    const CREATOR_SERIES_EVENTS = [
+      { title: 'Rix-Tiers Creator Clash', subtitle: 'The official Rix-Tiers PvP tournament.', desc: 'The headline PvP tournament of the Creator Series, bringing the invited creators together in one competitive bracket.', time: 'Sun, Dec 13 · 12:30 AM (19:00 UTC)', length: '~3 hours', pool: '$300', split: '$150 / $90 / $60', dateCode: '20261213T190000Z' },
+      { title: 'Rix-Tiers Speedrun Showdown', subtitle: 'Same seed. Same start. First to the dragon wins.', desc: 'Every creator starts on the same seed at the same moment. The first to reach the dragon and finish the run takes the win.', time: 'Mon, Dec 14 · 12:30 AM (19:00 UTC)', length: '~2.5 hours', pool: '$150', split: '$75 / $45 / $30', dateCode: '20261214T190000Z' },
+      { title: 'Rix-Tiers Event SMP', subtitle: 'Seven days. Teams, a storyline and a nightly PvP arena.', desc: 'A week-long SMP running alongside the rest of the series, with teams, an ongoing storyline and a nightly PvP arena.', time: 'Mon, Dec 14 · 5:30 AM (00:00 UTC) – Mon, Dec 21 · 5:29 AM (23:59 UTC)', length: '7 days', pool: '$500', split: '$250 / $150 / $100', dateCode: '20261214T000000Z' },
+      { title: 'Rix-Tiers Build Showcase', subtitle: 'One theme, one clock, the best build wins.', desc: 'Creators go head to head as builders, creating to a shared theme against the clock.', time: 'Wed, Dec 16 · 12:30 AM (19:00 UTC)', length: '~2 hours', pool: '$200', split: '$100 / $60 / $40', dateCode: '20261216T190000Z' },
+      { title: 'Rix-Tiers UHC Showdown', subtitle: 'No natural regen. Last team standing.', desc: 'A creator UHC played in teams, where every heart counts and only one team is left standing.', time: 'Thu, Dec 17 · 12:30 AM (19:00 UTC)', length: '~3 hours', pool: '$400', split: '$200 / $120 / $80 per team', dateCode: '20261217T190000Z' },
+      { title: 'Modded Mayhem', subtitle: 'Modded chaos, played in teams.', desc: 'A team event played on a modded setup, where adapting to the chaos is half the battle.', time: 'Fri, Dec 18 · 12:30 AM (19:00 UTC)', length: '~3 hours', pool: '$400', split: '$200 / $120 / $80 per team', dateCode: '20261218T190000Z' },
+      { title: 'Rix-Tiers Parkour Gauntlet', subtitle: 'Clean runs only. Every fall costs you.', desc: 'Creators race a parkour gauntlet where clean, fast runs decide the leaderboard.', time: 'Sun, Dec 20 · 12:30 AM (19:00 UTC)', length: '~2.5 hours', pool: '$150', split: '$75 / $45 / $30', dateCode: '20261220T190000Z' },
+      { title: 'Creator Cup', subtitle: 'The finale. Combined results across every event decide it.', desc: 'The closing event of the series: the Creator Cup finale and awards, decided by combined results across every event.', time: 'Mon, Dec 21 · 12:30 AM (19:00 UTC)', length: '~3 hours', pool: '$1,000', split: '$500 / $300 / $200', dateCode: '20261221T190000Z' }
+    ];
+
+    let activeHomeFaqIndex = 0;
+    let activeServerIpFaqIndex = 0;
+
+    function syncRoutePath(routePath) {
+      try {
+        if (window.location.protocol !== 'blob:' && window.location.protocol !== 'file:' && window.history && typeof window.history.pushState === 'function') {
+          window.history.pushState({ route: routePath }, '', routePath);
+        }
+      } catch (_) {}
+    }
+
+    function getSharedFooterHtml() {
+      const serverIp = window.state.config?.site?.serverIp || 'playmctiers.com';
+      return `
+        <footer class="max-w-[1160px] mx-auto pt-8 pb-4 border-t border-slate-800/80">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+            <div class="md:col-span-5">
+              <div class="flex items-center gap-2.5">
+                <img src="./onemirror" alt="Rix-Tiers" class="ctiers-pixel-logo h-7 w-auto object-contain" onerror="handleLogoError(this);" />
+                <span class="text-lg font-black text-white">Rix-Tiers</span>
+              </div>
+              <p class="mt-2.5 text-xs text-slate-400 leading-relaxed max-w-xs">
+                The Minecraft PvP tier list. Rankings, tier tests and events for Java and Bedrock players.
+              </p>
+              <button type="button" onclick="copyServerIp()" class="mt-4 px-3.5 py-2 rounded-xl bg-[#131b2b] hover:bg-[#1a253b] border border-slate-700/80 text-xs font-bold text-white inline-flex items-center gap-2 transition">
+                <span>${serverIp}</span>
+                <span class="text-slate-400">⧉</span>
+              </button>
+              <div class="mt-1.5 text-[11px] text-slate-500">Java 1.21 – 26.3 · Bedrock</div>
+            </div>
+            <div class="md:col-span-4">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">RANKINGS</div>
+              <div class="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs text-slate-300">
+                <button type="button" onclick="setActiveTab('Overall')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/overall.svg" alt="Overall" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">🏆</span> <span>Overall</span></button>
+                <button type="button" onclick="setActiveTab('Crystal')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/vanilla.svg" alt="Crystal" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">🔮</span> <span>Crystal</span></button>
+                <button type="button" onclick="setActiveTab('UHC')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/uhc.svg" alt="UHC" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">🍎</span> <span>UHC</span></button>
+                <button type="button" onclick="setActiveTab('Pot')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/pot.svg" alt="Pot" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">🧪</span> <span>Pot</span></button>
+                <button type="button" onclick="setActiveTab('NethOP')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/nethop.svg" alt="NethOP" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">🔥</span> <span>NethOP</span></button>
+                <button type="button" onclick="setActiveTab('SMP')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/smp.svg" alt="SMP" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">🌍</span> <span>SMP</span></button>
+                <button type="button" onclick="setActiveTab('Sword')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/sword.svg" alt="Sword" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">⚔️</span> <span>Sword</span></button>
+                <button type="button" onclick="setActiveTab('Axe')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/axe.svg" alt="Axe" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">🪓</span> <span>Axe</span></button>
+                <button type="button" onclick="setActiveTab('Mace')" class="flex items-center gap-2 text-left hover:text-amber-300 transition"><img src="https://mctiers.gg/tier_icons/mace.svg" alt="Mace" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">🔨</span> <span>Mace</span></button>
+              </div>
+            </div>
+            <div class="md:col-span-3">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">EXPLORE</div>
+              <div class="flex flex-col space-y-2 text-xs text-slate-300">
+                <button type="button" onclick="openServerIpPage()" class="text-left hover:text-amber-300 transition">Server IP</button>
+                <button type="button" onclick="openEventsPage()" class="text-left hover:text-amber-300 transition">Events</button>
+                <button type="button" onclick="openRanksModal()" class="text-left hover:text-amber-300 transition">Guides</button>
+                <button type="button" onclick="scrollToHomeSection('home-faq')" class="text-left hover:text-amber-300 transition">FAQ</button>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8 pt-4 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+            <span>© 2026 Rix-Tiers. All rights reserved.</span>
+            <span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
+          </div>
+        </footer>
+      `;
+    }
+
+    function updateTopNavHighlight(activeKey) {
+      const map = {
+        home: document.getElementById('nav-home-btn'),
+        rankings: document.getElementById('nav-rankings-btn'),
+        serverip: document.getElementById('nav-serverip-btn'),
+        events: document.getElementById('nav-events-btn')
+      };
+      Object.entries(map).forEach(([key, el]) => {
+        if (!el) return;
+        el.className = key === activeKey
+          ? 'flex items-center gap-1.5 text-amber-300 font-semibold transition'
+          : 'flex items-center gap-1.5 hover:text-slate-100 transition';
+      });
+    }
+
+    function showPageView(viewName, routePath) {
+      window.state.activePage = viewName;
+
+      const homeSection = document.getElementById('landing-home-section');
+      const tabsWrap = document.getElementById('gamemode-tabs-wrap');
+      const mainSection = document.getElementById('leaderboard-main-section');
+      const serverIpSection = document.getElementById('serverip-page-section');
+      const eventsSection = document.getElementById('events-page-section');
+      const sharedFooter = document.getElementById('shared-footer-mount');
+
+      [homeSection, tabsWrap, mainSection, serverIpSection, eventsSection, sharedFooter].forEach(el => {
+        if (el) {
+          el.classList.add('hidden');
+          el.classList.remove('view-soft-enter');
+        }
+      });
+
+      if (sharedFooter) {
+        sharedFooter.innerHTML = '';
+      }
+
+      if (viewName === 'home') {
+        renderLandingHomeSections();
+        if (homeSection) {
+          homeSection.classList.remove('hidden');
+          void homeSection.offsetWidth;
+          homeSection.classList.add('view-soft-enter');
+        }
+      } else if (viewName === 'rankings') {
+        renderGamemodeTabs();
+        renderHeaderAndLeaderboard();
+        if (tabsWrap) {
+          tabsWrap.classList.remove('hidden');
+          void tabsWrap.offsetWidth;
+          tabsWrap.classList.add('view-soft-enter');
+        }
+        if (mainSection) {
+          mainSection.classList.remove('hidden');
+          void mainSection.offsetWidth;
+          mainSection.classList.add('view-soft-enter');
+        }
+        if (sharedFooter) {
+          sharedFooter.innerHTML = getSharedFooterHtml();
+          sharedFooter.classList.remove('hidden');
+        }
+      } else if (viewName === 'serverip') {
+        renderServerIpPage();
+        if (serverIpSection) {
+          serverIpSection.classList.remove('hidden');
+          void serverIpSection.offsetWidth;
+          serverIpSection.classList.add('view-soft-enter');
+        }
+        if (sharedFooter) {
+          sharedFooter.innerHTML = getSharedFooterHtml();
+          sharedFooter.classList.remove('hidden');
+        }
+      } else if (viewName === 'events') {
+        renderEventsPage();
+        if (eventsSection) {
+          eventsSection.classList.remove('hidden');
+          void eventsSection.offsetWidth;
+          eventsSection.classList.add('view-soft-enter');
+        }
+        if (sharedFooter) {
+          sharedFooter.innerHTML = getSharedFooterHtml();
+          sharedFooter.classList.remove('hidden');
+        }
+      }
+
+      updateTopNavHighlight(viewName);
+      if (routePath) {
+        syncRoutePath(routePath);
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openLandingHome() {
+      showPageView('home', '/home');
+    }
+
+    function setActiveTab(tabId) {
+      window.state.activeTab = tabId || 'Overall';
+      showPageView('rankings', '/rankings');
+    }
+
+    function openServerIpPage() {
+      showPageView('serverip', '/serverip');
+    }
+
+    function openEventsPage() {
+      showPageView('events', '/events');
+    }
+
+    function toggleServerIpFaq(index) {
+      activeServerIpFaqIndex = activeServerIpFaqIndex === index ? -1 : index;
+      renderServerIpPage();
+    }
+
+    function renderServerIpPage() {
+      const ip = window.state.config?.site?.serverIp || 'playmctiers.com';
+      document.querySelectorAll('.home-server-ip-text').forEach(el => {
+        el.textContent = ip;
+      });
+      const faqEl = document.getElementById('serverip-faq-list');
+      if (!faqEl) return;
+      faqEl.innerHTML = SERVERIP_FAQ_ITEMS.map((item, idx) => {
+        const isOpen = activeServerIpFaqIndex === idx;
+        return `
+          <div class="rounded-2xl bg-[#101622] border ${isOpen ? 'border-amber-400/50' : 'border-slate-800/90'} overflow-hidden transition">
+            <button type="button" onclick="toggleServerIpFaq(${idx})" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#141c2c] transition">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="text-xs font-extrabold ${isOpen ? 'text-amber-400' : 'text-slate-500'}">${item.num}</span>
+                <span class="text-xs sm:text-sm font-bold text-white truncate">${item.q}</span>
+              </div>
+              <span class="w-7 h-7 rounded-lg ${isOpen ? 'bg-amber-400 text-slate-950 font-black' : 'bg-slate-800 text-slate-300 font-bold'} flex items-center justify-center text-xs shrink-0">
+                ${isOpen ? '✕' : '+'}
+              </span>
+            </button>
+            ${isOpen ? `<div class="px-5 pb-4 pt-1 pl-12 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/60">${item.a}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function downloadEventCalendar(ev) {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Rix-Tiers//Creator Series//EN',
+        'BEGIN:VEVENT',
+        `SUMMARY:${ev.title}`,
+        `DESCRIPTION:${ev.desc}`,
+        `DTSTART:${ev.dateCode}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${ev.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Added "${ev.title}" calendar invite!`);
+    }
+
+    function renderEventsPage() {
+      const ip = window.state.config?.site?.serverIp || 'playmctiers.com';
+      document.querySelectorAll('.home-server-ip-text').forEach(el => {
+        el.textContent = ip;
+      });
+
+      const schedEl = document.getElementById('events-schedule-rows');
+      if (schedEl) {
+        schedEl.innerHTML = CREATOR_SERIES_EVENTS.map(ev => `
+          <div class="py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+              <span class="font-bold text-white">${ev.title}</span>
+              <span class="text-slate-400">${ev.time}</span>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <span class="text-slate-400">${ev.length}</span>
+              <span class="font-bold text-white w-12 text-right">${ev.pool}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const cardsEl = document.getElementById('events-cards-grid');
+      if (cardsEl) {
+        cardsEl.innerHTML = CREATOR_SERIES_EVENTS.map((ev, i) => `
+          <div class="panel-shell rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm sm:text-base font-extrabold text-white">${ev.title}</h3>
+                <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-[10px] font-bold uppercase text-slate-300 shrink-0">UPCOMING</span>
+              </div>
+              <div class="text-xs font-semibold text-amber-300 mt-0.5">${ev.subtitle}</div>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed">${ev.desc}</p>
+              <div class="mt-4 grid grid-cols-2 gap-3 text-xs">
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-slate-500">DATE &amp; TIME</div>
+                  <div class="font-semibold text-slate-200 mt-0.5">${ev.time}</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-slate-500">LENGTH</div>
+                  <div class="font-semibold text-slate-200 mt-0.5">${ev.length}</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-slate-500">PRIZE POOL</div>
+                  <div class="font-bold text-white mt-0.5">${ev.pool}</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-slate-500">PRIZE SPLIT (1ST / 2ND / 3RD)</div>
+                  <div class="font-semibold text-slate-200 mt-0.5">${ev.split}</div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800/70">
+              <button type="button" onclick="downloadEventCalendar(CREATOR_SERIES_EVENTS[${i}])" class="px-3 py-1.5 rounded-lg bg-[#141d2e] hover:bg-[#1c283e] border border-slate-700/80 text-xs font-semibold text-slate-200 inline-flex items-center gap-1.5 transition">
+                <span>📅</span>
+                <span>Add to calendar</span>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function getRankForPoints(points) {
+      const pts = Math.max(0, Number(points) || 0);
+      let matched = RANK_THRESHOLDS[0];
+      for (const rank of RANK_THRESHOLDS) {
+        if (pts >= rank.minPoints) matched = rank;
+      }
+      return matched;
+    }
+
     function renderRankBadgeIcon(rankObj, sizeClass = 'w-4 h-4') {
       const rank = rankObj || RANK_THRESHOLDS[0];
       const fallbackEmoji = rank.icon || '🏅';
@@ -1648,43 +1972,6 @@
         `;
       }
       return `<span class="text-xs leading-none">${fallbackEmoji}</span>`;
-    }
-
-    const TIER_STYLES = {
-      HT1: 'bg-amber-400/20 text-amber-300 border-amber-400/60',
-      LT1: 'bg-amber-500/15 text-amber-200 border-amber-500/40',
-      HT2: 'bg-sky-400/20 text-sky-300 border-sky-400/55',
-      LT2: 'bg-sky-500/15 text-sky-200 border-sky-500/35',
-      HT3: 'bg-emerald-400/20 text-emerald-300 border-emerald-400/55',
-      LT3: 'bg-emerald-500/15 text-emerald-200 border-emerald-500/35',
-      HT4: 'bg-indigo-400/20 text-indigo-300 border-indigo-400/50',
-      LT4: 'bg-indigo-500/15 text-indigo-200 border-indigo-500/35',
-      HT5: 'bg-slate-600/25 text-slate-300 border-slate-500/50',
-      LT5: 'bg-slate-700/25 text-slate-400 border-slate-600/45'
-    };
-
-    const MODE_EMOJIS = {
-      Overall: '🏆',
-      LTMs: '✨',
-      Crystal: '🔮',
-      UHC: '🍎',
-      Pot: '🧪',
-      NethOP: '🔥',
-      SMP: '🌍',
-      Sword: '⚔️',
-      Axe: '🪓',
-      Mace: '🔨'
-    };
-
-    function getRankForPoints(points) {
-      const pts = Math.max(0, Number(points) || 0);
-      let matched = RANK_THRESHOLDS[0];
-      for (const rank of RANK_THRESHOLDS) {
-        if (pts >= rank.minPoints) {
-          matched = rank;
-        }
-      }
-      return matched;
     }
 
     function loadAuthState() {
@@ -1721,15 +2008,11 @@
     }
 
     function saveClaimedAccounts() {
-      try {
-        localStorage.setItem(CLAIMED_ACCOUNTS_KEY, JSON.stringify(window.state.claimedAccounts));
-      } catch (_) {}
+      try { localStorage.setItem(CLAIMED_ACCOUNTS_KEY, JSON.stringify(window.state.claimedAccounts)); } catch (_) {}
     }
 
     function saveStaffList() {
-      try {
-        localStorage.setItem(STAFF_LIST_KEY, JSON.stringify(window.state.staffList));
-      } catch (_) {}
+      try { localStorage.setItem(STAFF_LIST_KEY, JSON.stringify(window.state.staffList)); } catch (_) {}
     }
 
     function isOwnerLoggedIn() {
@@ -1759,19 +2042,14 @@
 
       const user = window.state.currentUser;
       if (!user) {
-        loginBtn.classList.remove('hidden');
-        loginBtn.classList.add('flex');
-        badge.classList.add('hidden');
-        badge.classList.remove('flex');
-        manageBtn.classList.add('hidden');
-        manageBtn.classList.remove('flex');
+        loginBtn.classList.remove('hidden'); loginBtn.classList.add('flex');
+        badge.classList.add('hidden'); badge.classList.remove('flex');
+        manageBtn.classList.add('hidden'); manageBtn.classList.remove('flex');
         return;
       }
 
-      loginBtn.classList.add('hidden');
-      loginBtn.classList.remove('flex');
-      badge.classList.remove('hidden');
-      badge.classList.add('flex');
+      loginBtn.classList.add('hidden'); loginBtn.classList.remove('flex');
+      badge.classList.remove('hidden'); badge.classList.add('flex');
 
       const safeUser = encodeURIComponent(user.username);
       avatar.src = `https://mc-heads.net/avatar/${safeUser}/28`;
@@ -1783,18 +2061,15 @@
 
       const owner = isOwnerLoggedIn();
       const staff = isStaffLoggedIn();
-
       ownerTag.classList.toggle('hidden', !owner);
       staffTag.classList.toggle('hidden', owner || !staff);
 
       if (owner || staff) {
-        manageBtn.classList.remove('hidden');
-        manageBtn.classList.add('flex');
+        manageBtn.classList.remove('hidden'); manageBtn.classList.add('flex');
         manageIcon.textContent = owner ? '👑' : '🛠️';
         manageLabel.textContent = owner ? 'Owner Panel' : 'Staff Panel';
       } else {
-        manageBtn.classList.add('hidden');
-        manageBtn.classList.remove('flex');
+        manageBtn.classList.add('hidden'); manageBtn.classList.remove('flex');
       }
     }
 
@@ -1870,13 +2145,8 @@
       }
 
       const displayUsername = existing ? existing.username : usernameInput;
-      window.state.currentUser = {
-        username: displayUsername,
-        loggedInAt: new Date().toISOString()
-      };
-      try {
-        localStorage.setItem(SESSION_USER_KEY, JSON.stringify(window.state.currentUser));
-      } catch (_) {}
+      window.state.currentUser = { username: displayUsername, loggedInAt: new Date().toISOString() };
+      try { localStorage.setItem(SESSION_USER_KEY, JSON.stringify(window.state.currentUser)); } catch (_) {}
 
       document.getElementById('login-mc-username').value = '';
       document.getElementById('login-mc-passkey').value = '';
@@ -1887,9 +2157,7 @@
 
     function logoutAccount() {
       window.state.currentUser = null;
-      try {
-        localStorage.removeItem(SESSION_USER_KEY);
-      } catch (_) {}
+      try { localStorage.removeItem(SESSION_USER_KEY); } catch (_) {}
       renderAuthCorner();
       showToast('Logged out of your account.');
     }
@@ -1899,45 +2167,30 @@
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
-        if (ctx.state === 'suspended') {
-          ctx.resume().catch(() => {});
-        }
-
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
         const now = ctx.currentTime;
-
-        const phase1Notes = [523.25, 659.25, 783.99];
-        phase1Notes.forEach((freq, idx) => {
+        [523.25, 659.25, 783.99].forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, now + idx * 0.13);
-
           gain.gain.setValueAtTime(0.0001, now + idx * 0.13);
           gain.gain.exponentialRampToValueAtTime(0.055, now + idx * 0.13 + 0.04);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.13 + 0.34);
-
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + idx * 0.13);
-          osc.stop(now + idx * 0.13 + 0.36);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + idx * 0.13); osc.stop(now + idx * 0.13 + 0.36);
         });
-
         const lockTime = now + 0.55;
-        const phase2Chord = [523.25, 659.25, 783.99, 1046.5];
-        phase2Chord.forEach((freq, idx) => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = idx === 3 ? 'triangle' : 'sine';
           osc.frequency.setValueAtTime(freq, lockTime);
-
           gain.gain.setValueAtTime(0.0001, lockTime);
           gain.gain.exponentialRampToValueAtTime(idx === 3 ? 0.075 : 0.045, lockTime + 0.05);
           gain.gain.exponentialRampToValueAtTime(0.0001, lockTime + 0.95);
-
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(lockTime);
-          osc.stop(lockTime + 1.0);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(lockTime); osc.stop(lockTime + 1.0);
         });
       } catch (_) {}
     }
@@ -1972,7 +2225,6 @@
 
       popup.classList.remove('hidden');
       popup.classList.add('flex');
-
       playRankUpSyncedAudio();
 
       clearTimeout(triggerRankUpPopup._syncTimer);
@@ -1997,9 +2249,7 @@
 
       const targetName = focusUsername || window.state.currentUser?.username || '';
       const players = Array.isArray(window.state.config?.players) ? window.state.config.players : [];
-      const matchedPlayer = targetName
-        ? players.find(p => p.username.toLowerCase() === targetName.toLowerCase())
-        : null;
+      const matchedPlayer = targetName ? players.find(p => p.username.toLowerCase() === targetName.toLowerCase()) : null;
 
       const currentPts = matchedPlayer ? Number(matchedPlayer.points || 0) : 0;
       const currentRank = getRankForPoints(currentPts);
@@ -2007,10 +2257,7 @@
 
       if (matchedPlayer) {
         const needed = nextRank ? Math.max(0, nextRank.minPoints - currentPts) : 0;
-        const pct = nextRank
-          ? Math.min(100, Math.round(((currentPts - currentRank.minPoints) / (nextRank.minPoints - currentRank.minPoints)) * 100))
-          : 100;
-
+        const pct = nextRank ? Math.min(100, Math.round(((currentPts - currentRank.minPoints) / (nextRank.minPoints - currentRank.minPoints)) * 100)) : 100;
         progressEl.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -2019,10 +2266,8 @@
             </div>
             <div class="text-right">
               ${nextRank
-                ? `<div class="text-[11px] text-slate-400">Next: <strong class="text-amber-300">${nextRank.name}</strong></div>
-                   <div class="text-xs font-bold text-emerald-300">Need +${needed} pts</div>`
-                : `<div class="text-xs font-extrabold text-amber-300">Max Rank Achieved!</div>`
-              }
+                ? `<div class="text-[11px] text-slate-400">Next: <strong class="text-amber-300">${nextRank.name}</strong></div><div class="text-xs font-bold text-emerald-300">Need +${needed} pts</div>`
+                : `<div class="text-xs font-extrabold text-amber-300">Max Rank Achieved!</div>`}
             </div>
           </div>
           <div class="w-full h-2 rounded-full bg-slate-800 mt-2.5 overflow-hidden">
@@ -2074,8 +2319,7 @@
     }
 
     function switchOwnerPanelTab(tabName) {
-      const tabs = ['players', 'roster', 'testlab'];
-      tabs.forEach(t => {
+      ['players', 'roster', 'testlab'].forEach(t => {
         const panel = document.getElementById(`owner-tab-${t}`);
         const btn = document.getElementById(`owner-tab-btn-${t}`);
         const isTarget = t === tabName;
@@ -2114,9 +2358,7 @@
       const nameEl = document.getElementById('owner-live-name');
       const rankEl = document.getElementById('owner-live-rank');
 
-      if (skinEl) {
-        skinEl.src = getFacecardUrl(username === 'New Player' ? 'Steve' : username, 64);
-      }
+      if (skinEl) skinEl.src = getFacecardUrl(username === 'New Player' ? 'Steve' : username, 64);
       if (nameEl) nameEl.textContent = username;
       if (rankEl) rankEl.textContent = `${rankObj.icon} ${customTitle || rankObj.name} • ${finalPts} pts`;
     }
@@ -2153,9 +2395,7 @@
     function clearAllRankedPlayers() {
       if (!isOwnerLoggedIn()) return;
       window.state.config.players = [];
-      try {
-        localStorage.setItem(CUSTOM_PLAYERS_STORAGE_KEY, JSON.stringify([]));
-      } catch (_) {}
+      try { localStorage.setItem(CUSTOM_PLAYERS_STORAGE_KEY, JSON.stringify([])); } catch (_) {}
       renderOwnerPlayersList();
       renderHeaderAndLeaderboard();
       renderLandingHomeSections();
@@ -2170,7 +2410,6 @@
         openPlayerInfoModal(existing.username, existing.rank || 1, 'Overall');
         return;
       }
-      // Preview popup with temporary mock profile without polluting empty tierlist
       const tempPlayer = {
         rank: 1,
         username: targetUser,
@@ -2336,9 +2575,7 @@
         .map((p, idx) => ({ ...p, rank: idx + 1 }));
 
       window.state.config.players = updated;
-      try {
-        localStorage.setItem(CUSTOM_PLAYERS_STORAGE_KEY, JSON.stringify(updated));
-      } catch (_) {}
+      try { localStorage.setItem(CUSTOM_PLAYERS_STORAGE_KEY, JSON.stringify(updated)); } catch (_) {}
 
       renderOwnerPlayersList();
       renderHeaderAndLeaderboard();
@@ -2359,8 +2596,7 @@
             </div>
             ${isOwnerAcc
               ? '<span class="text-[10px] text-amber-400 font-semibold">Protected Owner</span>'
-              : `<button type="button" onclick="unlockClaimedAccount('${acc.username.replace(/'/g, "\\'")}')" class="text-[11px] font-semibold text-rose-400 hover:text-rose-300">Unlock</button>`
-            }
+              : `<button type="button" onclick="unlockClaimedAccount('${acc.username.replace(/'/g, "\\'")}')" class="text-[11px] font-semibold text-rose-400 hover:text-rose-300">Unlock</button>`}
           </div>
         `;
       }).join('');
@@ -2399,9 +2635,7 @@
       order.forEach(mode => {
         const val = document.getElementById(`owner-tier-${mode}`)?.value || '';
         tiers[mode] = val || null;
-        if (val && tierPoints[val]) {
-          calculatedPoints += tierPoints[val];
-        }
+        if (val && tierPoints[val]) calculatedPoints += tierPoints[val];
       });
 
       const finalPoints = manualPointsRaw !== '' ? Number(manualPointsRaw) : calculatedPoints;
@@ -2426,17 +2660,12 @@
         .map((p, idx) => ({ ...p, rank: idx + 1 }));
 
       window.state.config.players = mergedPlayers;
-
-      try {
-        localStorage.setItem(CUSTOM_PLAYERS_STORAGE_KEY, JSON.stringify(mergedPlayers));
-      } catch (_) {}
+      try { localStorage.setItem(CUSTOM_PLAYERS_STORAGE_KEY, JSON.stringify(mergedPlayers)); } catch (_) {}
 
       document.getElementById('owner-player-username').value = '';
       document.getElementById('owner-player-title').value = '';
       document.getElementById('owner-player-points').value = '';
-      if (isOwnerLoggedIn()) {
-        renderOwnerPlayersList();
-      }
+      if (isOwnerLoggedIn()) renderOwnerPlayersList();
       closeOwnerModal();
       renderHeaderAndLeaderboard();
       renderLandingHomeSections();
@@ -2454,7 +2683,6 @@
       const fromSel = document.getElementById('test-rankup-from');
       const toSel = document.getElementById('test-rankup-to');
       if (!fromSel || !toSel) return;
-
       const optionsHtml = RANK_THRESHOLDS.map(r => `<option value="${r.name}">${r.icon} ${r.name} (${r.minPoints}+ pts)</option>`).join('');
       fromSel.innerHTML = optionsHtml;
       toSel.innerHTML = optionsHtml;
@@ -2502,9 +2730,7 @@
         .map((p, idx) => ({ ...p, rank: idx + 1 }));
 
       window.state.config.players = sorted;
-      try {
-        localStorage.setItem(CUSTOM_PLAYERS_STORAGE_KEY, JSON.stringify(sorted));
-      } catch (_) {}
+      try { localStorage.setItem(CUSTOM_PLAYERS_STORAGE_KEY, JSON.stringify(sorted)); } catch (_) {}
 
       renderOwnerPlayersList();
       renderHeaderAndLeaderboard();
@@ -2532,11 +2758,6 @@
           }, 260);
         }
       }, 240);
-    }
-
-    async function resetDemoRankingsData() {
-      if (!isOwnerLoggedIn()) return;
-      clearAllRankedPlayers();
     }
 
     function runFullAZDiagnostics() {
@@ -2574,22 +2795,6 @@
       return `https://mc-heads.net/avatar/${safeUser}/${size}`;
     }
 
-    function applyFacecardFallback(imgEl, username, size = 64) {
-      if (!imgEl) return;
-      const safeUser = encodeURIComponent((username || 'Steve').trim() || 'Steve');
-      const step = Number(imgEl.dataset.faceStep || '0');
-      if (step === 0) {
-        imgEl.dataset.faceStep = '1';
-        imgEl.src = `https://minotar.net/helm/${safeUser}/${size}.png`;
-      } else if (step === 1) {
-        imgEl.dataset.faceStep = '2';
-        imgEl.src = `https://crafatar.com/avatars/${safeUser}?size=${size}&overlay`;
-      } else {
-        imgEl.onerror = null;
-        imgEl.src = `https://mc-heads.net/avatar/Steve/${size}`;
-      }
-    }
-
     function renderMinecraftPlayerModel(player) {
       const rawUser = player.username || 'Steve';
       const safeJsUser = rawUser.replace(/'/g, "\\'");
@@ -2624,12 +2829,9 @@
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
-        if (ctx.state === 'suspended') {
-          ctx.resume().catch(() => {});
-        }
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
         const now = ctx.currentTime;
-        const notes = [659.25, 880.0];
-        notes.forEach((freq, idx) => {
+        [659.25, 880.0].forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'triangle';
@@ -2637,10 +2839,8 @@
           gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
           gain.gain.exponentialRampToValueAtTime(0.05, now + idx * 0.08 + 0.025);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.24);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + idx * 0.08);
-          osc.stop(now + idx * 0.08 + 0.26);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.26);
         });
       } catch (_) {}
     }
@@ -2695,8 +2895,7 @@
         }
       }
 
-      const modeLabel = String(activeMode || 'Overall').toUpperCase();
-      if (posModeEl) posModeEl.textContent = modeLabel;
+      if (posModeEl) posModeEl.textContent = String(activeMode || 'Overall').toUpperCase();
       if (posPointsEl) posPointsEl.textContent = `(${Number(player.points || 0)} points)`;
 
       const modesOrder = window.state.config?.overallGamemodeOrder || ['Sword', 'Axe', 'Pot', 'UHC', 'SMP', 'Mace', 'NethOP', 'Crystal'];
@@ -2722,56 +2921,6 @@
       openRanksModal(targetUser);
     }
 
-    const HOME_FAQ_ITEMS = [
-      {
-        num: '01',
-        q: 'What is Rix-Tiers?',
-        a: 'Rix-Tiers is a Minecraft PvP tier list. It ranks players in eight gamemodes (Vanilla/Crystal PvP, UHC, Pot, NethOP, SMP, Sword, Axe and Mace) from High Tier 1 to Low Tier 5, and combines those tiers into one overall leaderboard.'
-      },
-      {
-        num: '02',
-        q: 'What do HT1, LT1 and the other tiers mean?',
-        a: 'Tiers split into High (HT) and Low (LT) brackets from Tier 1 down to Tier 5. HT1 is the highest tier (60 points) and LT5 is the lowest ranked tier (1 point).'
-      },
-      {
-        num: '03',
-        q: 'How do I get tier tested?',
-        a: 'Join the Rix-Tiers server on Java (1.21 – 26.3) or Bedrock, type /tiertest, pick your gamemode and region, and fight an available tester.'
-      },
-      {
-        num: '04',
-        q: 'How is the overall leaderboard calculated?',
-        a: 'Your points across all eight gamemodes are added together. Higher total points move you up the Overall leaderboard.'
-      },
-      {
-        num: '05',
-        q: 'What are titles like Combat Master?',
-        a: 'Titles reflect your total points across gamemodes, scaling from Rookie (under 10 pts) up to Combat Grandmaster (400+ pts).'
-      },
-      {
-        num: '06',
-        q: 'What does a retired tier mean?',
-        a: 'A retired tier indicates a legacy or archived tier placement from a previous season or kit revision.'
-      },
-      {
-        num: '07',
-        q: "How do I look up a player's tiers?",
-        a: 'Switch to Rankings, type any player name into the Search player box or click a player card to open their full tier breakdown.'
-      },
-      {
-        num: '08',
-        q: 'What is the Rix-Tiers server IP?',
-        a: `You can join using ${window.state.config?.site?.serverIp || 'playmctiers.com'} on Java (1.21 – 26.3) or Bedrock.`
-      },
-      {
-        num: '09',
-        q: 'Does Rix-Tiers run events?',
-        a: 'Yes! Community clashes, brackets, and gamemode tournaments are posted in Upcoming events and Discord.'
-      }
-    ];
-
-    let activeHomeFaqIndex = 0;
-
     function toggleHomeFaq(index) {
       activeHomeFaqIndex = activeHomeFaqIndex === index ? -1 : index;
       renderLandingHomeSections();
@@ -2781,9 +2930,7 @@
       openLandingHome();
       setTimeout(() => {
         const target = document.getElementById(elementId);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 60);
     }
 
@@ -2803,17 +2950,20 @@
           .slice(0, 3);
 
         if (!topThree.length) {
+          const canAddPodium = canManagePlayers();
           topPlayersEl.innerHTML = `
             <div class="p-6 rounded-xl bg-[#111827]/90 border border-dashed border-slate-700/80 text-center">
               <div class="text-sm font-bold text-slate-200">No players on the podium yet</div>
-              <p class="text-xs text-slate-400 mt-1">The tier list is ready for your first ranked players.</p>
-              <button
-                type="button"
-                onclick="canManagePlayers() ? openOwnerModal() : openLoginModal()"
-                class="mt-3 px-3.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-xs font-bold text-amber-200 transition"
-              >
-                + Add Top Players
-              </button>
+              <p class="text-xs text-slate-400 mt-1">${canAddPodium ? 'The tier list is ready for your first ranked players.' : 'Rankings will update as players are tested and added.'}</p>
+              ${canAddPodium ? `
+                <button
+                  type="button"
+                  onclick="openOwnerModal()"
+                  class="mt-3 px-3.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-xs font-bold text-amber-200 transition"
+                >
+                  + Add Top Players
+                </button>
+              ` : ''}
             </div>
           `;
         } else {
@@ -2882,7 +3032,7 @@
             onclick="setActiveTab('${mode}')"
             class="panel-shell row-soft-wave rounded-2xl p-4 flex flex-col items-center justify-center gap-2 hover:border-amber-400/50 hover:-translate-y-1 transition duration-200"
           >
-            <div class="w-10 h-10 rounded-xl bg-[#141d2e] border border-slate-700/70 flex items-center justify-center transition-transform duration-200 group-hover:scale-110">
+            <div class="w-10 h-10 rounded-xl bg-[#141d2e] border border-slate-700/70 flex items-center justify-center">
               ${renderGamemodeIcon(mode, 'w-5 h-5')}
             </div>
             <span class="text-xs font-bold text-slate-200">${mode}</span>
@@ -2896,11 +3046,7 @@
           const isOpen = activeHomeFaqIndex === idx;
           return `
             <div class="rounded-2xl bg-[#101622] border ${isOpen ? 'border-amber-400/50' : 'border-slate-800/90'} overflow-hidden transition">
-              <button
-                type="button"
-                onclick="toggleHomeFaq(${idx})"
-                class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#141c2c] transition"
-              >
+              <button type="button" onclick="toggleHomeFaq(${idx})" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#141c2c] transition">
                 <div class="flex items-center gap-3.5 min-w-0">
                   <span class="text-xs font-extrabold ${isOpen ? 'text-amber-400' : 'text-slate-500'}">${item.num}</span>
                   <span class="text-xs sm:text-sm font-bold text-white truncate">${item.q}</span>
@@ -2909,11 +3055,7 @@
                   ${isOpen ? '✕' : '+'}
                 </span>
               </button>
-              ${isOpen ? `
-                <div class="px-5 pb-4 pt-1 pl-12 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/60">
-                  ${item.a}
-                </div>
-              ` : ''}
+              ${isOpen ? `<div class="px-5 pb-4 pt-1 pl-12 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/60">${item.a}</div>` : ''}
             </div>
           `;
         }).join('');
@@ -2978,63 +3120,10 @@
       }).join('');
     }
 
-    function animateSoftEnter(el) {
-      if (!el) return;
-      el.classList.remove('view-soft-enter');
-      void el.offsetWidth;
-      el.classList.add('view-soft-enter');
-    }
-
-    function setActiveTab(tabId) {
-      window.state.activeTab = tabId || 'Overall';
-
-      const homeSection = document.getElementById('landing-home-section');
-      const tabsWrap = document.getElementById('gamemode-tabs-wrap');
-      const mainSection = document.getElementById('leaderboard-main-section');
-      const navHome = document.getElementById('nav-home-btn');
-      const navRankings = document.getElementById('nav-rankings-btn');
-
-      if (homeSection) homeSection.classList.add('hidden');
-      if (tabsWrap) {
-        tabsWrap.classList.remove('hidden');
-        animateSoftEnter(tabsWrap);
-      }
-      if (mainSection) {
-        mainSection.classList.remove('hidden');
-        animateSoftEnter(mainSection);
-      }
-      if (navHome) navHome.className = 'flex items-center gap-1.5 hover:text-slate-100 transition duration-200';
-      if (navRankings) navRankings.className = 'flex items-center gap-1.5 text-amber-300 font-semibold transition duration-200';
-
-      renderGamemodeTabs();
-      renderHeaderAndLeaderboard();
-    }
-
-    function openLandingHome() {
-      const homeSection = document.getElementById('landing-home-section');
-      const tabsWrap = document.getElementById('gamemode-tabs-wrap');
-      const mainSection = document.getElementById('leaderboard-main-section');
-      const navHome = document.getElementById('nav-home-btn');
-      const navRankings = document.getElementById('nav-rankings-btn');
-
-      renderLandingHomeSections();
-
-      if (homeSection) {
-        homeSection.classList.remove('hidden');
-        animateSoftEnter(homeSection);
-      }
-      if (tabsWrap) tabsWrap.classList.add('hidden');
-      if (mainSection) mainSection.classList.add('hidden');
-      if (navHome) navHome.className = 'flex items-center gap-1.5 text-amber-300 font-semibold transition duration-200';
-      if (navRankings) navRankings.className = 'flex items-center gap-1.5 hover:text-slate-100 transition duration-200';
-    }
-
     function handleSearchInput(val) {
       window.state.searchQuery = val || '';
       const clearBtn = document.getElementById('clear-search-btn');
-      if (clearBtn) {
-        clearBtn.classList.toggle('hidden', !window.state.searchQuery.trim());
-      }
+      if (clearBtn) clearBtn.classList.toggle('hidden', !window.state.searchQuery.trim());
       renderHeaderAndLeaderboard();
     }
 
@@ -3066,9 +3155,7 @@
       const tierOrderList = ['HT1', 'LT1', 'HT2', 'LT2', 'HT3', 'LT3', 'HT4', 'LT4', 'HT5', 'LT5'];
 
       if (titleEl) {
-        titleEl.textContent = activeTab === 'Overall'
-          ? 'Overall Minecraft PvP Rankings'
-          : `${activeTab} Minecraft PvP Rankings`;
+        titleEl.textContent = activeTab === 'Overall' ? 'Overall Minecraft PvP Rankings' : `${activeTab} Minecraft PvP Rankings`;
       }
       if (subtitleEl) {
         const total = allPlayers.length.toLocaleString();
@@ -3082,9 +3169,7 @@
         const matchesSearch = !window.state.searchQuery.trim() ||
           p.username.toLowerCase().includes(window.state.searchQuery.trim().toLowerCase());
         if (!matchesSearch) return false;
-        if (activeTab !== 'Overall' && activeTab !== 'LTMs') {
-          return Boolean(p.tiers && p.tiers[activeTab]);
-        }
+        if (activeTab !== 'Overall' && activeTab !== 'LTMs') return Boolean(p.tiers && p.tiers[activeTab]);
         return true;
       });
 
@@ -3104,22 +3189,19 @@
         if (emptyEl) {
           emptyEl.classList.remove('hidden');
           const hasQuery = Boolean(window.state.searchQuery.trim());
+          const canManage = canManagePlayers();
           const emptyTitle = document.getElementById('empty-state-title');
           const emptyDesc = document.getElementById('empty-state-desc');
           const clearBtn = document.getElementById('empty-clear-btn');
-          if (emptyTitle) {
-            emptyTitle.textContent = hasQuery
-              ? 'No players match your current search.'
-              : `No players ranked in ${activeTab} yet.`;
-          }
-          if (emptyDesc) {
-            emptyDesc.textContent = hasQuery
-              ? 'Try clearing your search query to view all ranked players.'
-              : 'The tier list is currently empty. Add tested players via the Owner or Staff panel to populate the rankings.';
-          }
-          if (clearBtn) {
-            clearBtn.classList.toggle('hidden', !hasQuery);
-          }
+          const addBtn = document.getElementById('empty-add-player-btn');
+          if (emptyTitle) emptyTitle.textContent = hasQuery ? 'No players match your current search.' : `No players ranked in ${activeTab} yet.`;
+          if (emptyDesc) emptyDesc.textContent = hasQuery
+            ? 'Try clearing your search query to view all ranked players.'
+            : (canManage
+              ? 'The tier list is currently empty. Add tested players via the Owner or Staff panel to populate the rankings.'
+              : 'The tier list is currently empty. Check back soon for newly tested players.');
+          if (clearBtn) clearBtn.classList.toggle('hidden', !hasQuery);
+          if (addBtn) addBtn.classList.toggle('hidden', !canManage);
         }
         return;
       }
@@ -3131,7 +3213,6 @@
 
       rowsEl.innerHTML = filtered.map((player, idx) => {
         const displayRank = activeTab === 'Overall' ? (player.rank || idx + 1) : (idx + 1);
-
         let rowThemeClass = 'row-card';
         let rankBadgeClass = 'text-base sm:text-lg font-extrabold text-slate-400';
 
@@ -3206,72 +3287,40 @@
       }, 3200);
     }
 
-    function openInfoModal(section) {
-      const modal = document.getElementById('info-modal');
-      const titleEl = document.getElementById('info-modal-title');
-      const bodyEl = document.getElementById('info-modal-body');
-
-      if (section === 'home') {
-        titleEl.textContent = 'Welcome to Rix-Tiers';
-        bodyEl.innerHTML = `
-          <p><strong>Rix-Tiers</strong> tracks competitive Minecraft PvP player tiers across 8 core gamemodes including Sword, Axe, Pot, UHC, SMP, Mace, NethOP, and Crystal.</p>
-          <p>Log in with your Minecraft username at the top right to claim and lock your profile, or click <strong>Ranks</strong> to see exact point thresholds for every rank.</p>
-        `;
-      } else if (section === 'discords') {
-        const gifSrc = window.state.config?.site?.discordGifUrl || './72024-discord.gif';
-        titleEl.innerHTML = `<span class="inline-flex items-center gap-2"><img src="${gifSrc}" alt="Discord" class="w-5 h-5 object-contain" /> Official Rix-Tiers Discord Servers</span>`;
-        bodyEl.innerHTML = `
-          <p>Join the official Discord community to schedule tier tests, view match results, and get notified about upcoming tournaments.</p>
-          <p><a href="${window.state.config?.site?.discordUrl || 'https://discord.gg/mctiers'}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#5865F2]/20 hover:bg-[#5865F2]/30 border border-[#5865F2]/50 text-[#a5b4fc] font-semibold transition"><img src="${gifSrc}" alt="Discord" class="w-4 h-4 object-contain" /> Open Rix-Tiers Discord →</a></p>
-        `;
-      } else if (section === 'events') {
-        titleEl.textContent = 'Upcoming PvP Tier Events';
-        bodyEl.innerHTML = `
-          <p><strong>Weekend Crystal &amp; Sword Open</strong> — Earn bonus ranking points toward Combat Master and Combat Grandmaster!</p>
-          <p>Check the <strong>Ranks</strong> tab to track how many points you need for your next promotion.</p>
-        `;
-      }
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+    function resolveInitialRoute() {
+      const path = (window.location.pathname || '').toLowerCase();
+      if (path.endsWith('/rankings')) return 'rankings';
+      if (path.endsWith('/serverip')) return 'serverip';
+      if (path.endsWith('/events')) return 'events';
+      return 'home';
     }
 
-    function closeInfoModal() {
-      const modal = document.getElementById('info-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+    window.addEventListener('popstate', () => {
+      showPageView(resolveInitialRoute(), null);
+    });
 
     async function initApp() {
       loadAuthState();
-
       window.state.config = JSON.parse(JSON.stringify(FALLBACK_CONFIG));
 
       try {
         const savedPlayersRaw = localStorage.getItem(CUSTOM_PLAYERS_STORAGE_KEY);
         if (savedPlayersRaw) {
           const parsed = JSON.parse(savedPlayersRaw);
-          if (Array.isArray(parsed)) {
-            window.state.config.players = parsed;
-          }
+          if (Array.isArray(parsed)) window.state.config.players = parsed;
         }
       } catch (_) {}
 
       const logoImg = document.getElementById('brand-logo-img');
-      if (logoImg && window.state.config?.site?.logoUrl) {
-        logoImg.src = window.state.config.site.logoUrl;
-      }
+      if (logoImg && window.state.config?.site?.logoUrl) logoImg.src = window.state.config.site.logoUrl;
 
       const discordGifImg = document.getElementById('discord-gif-img');
-      if (discordGifImg && window.state.config?.site?.discordGifUrl) {
-        discordGifImg.src = window.state.config.site.discordGifUrl;
-      }
+      if (discordGifImg && window.state.config?.site?.discordGifUrl) discordGifImg.src = window.state.config.site.discordGifUrl;
 
       renderAuthCorner();
-      renderGamemodeTabs();
-      renderHeaderAndLeaderboard();
-      renderLandingHomeSections();
-      openLandingHome();
+      const initialView = resolveInitialRoute();
+      const routeMap = { home: '/home', rankings: '/rankings', serverip: '/serverip', events: '/events' };
+      showPageView(initialView, routeMap[initialView]);
     }
 
     document.addEventListener('DOMContentLoaded', initApp);
