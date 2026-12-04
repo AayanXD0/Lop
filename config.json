@@ -1,6 +1,7 @@
 {
+"siteTitle": "Rix-Tiers",
 "site": {
-"name": "C-Tiers",
+"name": "Rix-Tiers",
 "logoUrl": "./onemirror",
 "logoFallbackUrls": [
 "./onemirror.png",
@@ -11,109 +12,33 @@
 "discordGifUrl": "./72024-discord.gif",
 "serverIp": "playmctiers.com",
 "discordUrl": "https://discord.gg/mctiers",
-"totalRankedPlayers": 16196,
+"totalRankedPlayers": 8,
 "rankedGamemodeCount": 8,
 "defaultTab": "Overall"
 },
 "tabs": [
-{
-"id": "Overall",
-"label": "Overall",
-"icon": "Trophy"
-},
-{
-"id": "LTMs",
-"label": "LTMs",
-"icon": "Sparkles"
-},
-{
-"id": "Crystal",
-"label": "Crystal",
-"icon": "Crystal",
-"iconUrl": "https://mctiers.gg/tier_icons/vanilla.svg"
-},
-{
-"id": "UHC",
-"label": "UHC",
-"icon": "UHC",
-"iconUrl": "https://mctiers.gg/tier_icons/uhc.svg"
-},
-{
-"id": "Pot",
-"label": "Pot",
-"icon": "Pot",
-"iconUrl": "https://mctiers.gg/tier_icons/pot.svg"
-},
-{
-"id": "NethOP",
-"label": "NethOP",
-"icon": "NethOP",
-"iconUrl": "https://mctiers.gg/tier_icons/nethop.svg"
-},
-{
-"id": "SMP",
-"label": "SMP",
-"icon": "SMP",
-"iconUrl": "https://mctiers.gg/tier_icons/smp.svg"
-},
-{
-"id": "Sword",
-"label": "Sword",
-"icon": "Sword",
-"iconUrl": "https://mctiers.gg/tier_icons/sword.svg"
-},
-{
-"id": "Axe",
-"label": "Axe",
-"icon": "Axe",
-"iconUrl": "https://mctiers.gg/tier_icons/axe.svg"
-},
-{
-"id": "Mace",
-"label": "Mace",
-"icon": "Mace",
-"iconUrl": "https://mctiers.gg/tier_icons/mace.svg"
-}
+{ "id": "Overall", "label": "Overall", "icon": "Trophy", "iconUrl": "https://mctiers.gg/tier_icons/overall.svg" },
+{ "id": "LTMs", "label": "LTMs", "icon": "Sparkles", "iconUrl": "https://mctiers.gg/tier_icons/2v2.svg" },
+{ "id": "Crystal", "label": "Crystal", "icon": "Crystal", "iconUrl": "https://mctiers.gg/tier_icons/vanilla.svg" },
+{ "id": "UHC", "label": "UHC", "icon": "UHC", "iconUrl": "https://mctiers.gg/tier_icons/uhc.svg" },
+{ "id": "Pot", "label": "Pot", "icon": "Pot", "iconUrl": "https://mctiers.gg/tier_icons/pot.svg" },
+{ "id": "NethOP", "label": "NethOP", "icon": "NethOP", "iconUrl": "https://mctiers.gg/tier_icons/nethop.svg" },
+{ "id": "SMP", "label": "SMP", "icon": "SMP", "iconUrl": "https://mctiers.gg/tier_icons/smp.svg" },
+{ "id": "Sword", "label": "Sword", "icon": "Sword", "iconUrl": "https://mctiers.gg/tier_icons/sword.svg" },
+{ "id": "Axe", "label": "Axe", "icon": "Axe", "iconUrl": "https://mctiers.gg/tier_icons/axe.svg" },
+{ "id": "Mace", "label": "Mace", "icon": "Mace", "iconUrl": "https://mctiers.gg/tier_icons/mace.svg" }
 ],
 "gamemodeIcons": {
-"Overall": {
-"key": "Trophy"
-},
-"LTMs": {
-"key": "Sparkles"
-},
-"Crystal": {
-"url": "https://mctiers.gg/tier_icons/vanilla.svg",
-"key": "Crystal"
-},
-"UHC": {
-"url": "https://mctiers.gg/tier_icons/uhc.svg",
-"key": "UHC"
-},
-"Pot": {
-"url": "https://mctiers.gg/tier_icons/pot.svg",
-"key": "Pot"
-},
-"NethOP": {
-"url": "https://mctiers.gg/tier_icons/nethop.svg",
-"key": "NethOP"
-},
-"SMP": {
-"url": "https://mctiers.gg/tier_icons/smp.svg",
-"key": "SMP"
-},
-"Sword": {
-"url": "https://mctiers.gg/tier_icons/sword.svg",
-"key": "Sword"
-},
-"Axe": {
-"url": "https://mctiers.gg/tier_icons/axe.svg",
-"key": "Axe"
-},
-"Mace": {
-"url": "https://mctiers.gg/tier_icons/mace.svg",
-"key": "Mace"
-}
+"Overall": { "key": "Trophy", "url": "https://mctiers.gg/tier_icons/overall.svg" },
+"LTMs": { "key": "Sparkles", "url": "https://mctiers.gg/tier_icons/2v2.svg" },
+"Crystal": { "key": "Crystal", "url": "https://mctiers.gg/tier_icons/vanilla.svg" },
+"UHC": { "key": "UHC", "url": "https://mctiers.gg/tier_icons/uhc.svg" },
+"Pot": { "key": "Pot", "url": "https://mctiers.gg/tier_icons/pot.svg" },
+"NethOP": { "key": "NethOP", "url": "https://mctiers.gg/tier_icons/nethop.svg" },
+"SMP": { "key": "SMP", "url": "https://mctiers.gg/tier_icons/smp.svg" },
+"Sword": { "key": "Sword", "url": "https://mctiers.gg/tier_icons/sword.svg" },
+"Axe": { "key": "Axe", "url": "https://mctiers.gg/tier_icons/axe.svg" },
+"Mace": { "key": "Mace", "url": "https://mctiers.gg/tier_icons/mace.svg" }
 },
 "overallGamemodeOrder": [
 "Sword",
@@ -124,6 +49,15 @@
 "Mace",
 "NethOP",
 "Crystal"
+],
+"ranks": [
+{ "name": "Rookie", "minPoints": 0, "icon": "🌱", "badgeUrl": "https://mctiers.gg/titles/rookie.svg" },
+{ "name": "Combat Novice", "minPoints": 10, "icon": "🗡️", "badgeUrl": "https://mctiers.gg/titles/combat_novice.svg" },
+{ "name": "Combat Cadet", "minPoints": 30, "icon": "🛡️", "badgeUrl": "https://mctiers.gg/titles/combat_cadet.svg" },
+{ "name": "Combat Specialist", "minPoints": 75, "icon": "⚔️", "badgeUrl": "https://mctiers.gg/titles/combat_specialist.svg" },
+{ "name": "Combat Ace", "minPoints": 150, "icon": "🏅", "badgeUrl": "https://mctiers.gg/titles/combat_ace.svg" },
+{ "name": "Combat Master", "minPoints": 250, "icon": "🔥", "badgeUrl": "https://mctiers.gg/titles/combat_master.webp" },
+{ "name": "Combat Grandmaster", "minPoints": 400, "icon": "👑", "badgeUrl": "https://mctiers.gg/titles/combat_grandmaster.webp" }
 ],
 "tierPoints": {
 "HT1": 60,
@@ -141,221 +75,137 @@
 {
 "rank": 1,
 "username": "Marlowww",
+"region": "NA",
 "title": "Combat Grandmaster",
 "points": 450,
-"skin": {
-"hair": "#38bdf8",
-"skin": "#f5cba7",
-"accent": "#0284c7",
-"visor": "#e0f2fe"
-},
 "tiers": {
-"Sword": "HT1",
-"Axe": "HT1",
-"Pot": "HT1",
+"Crystal": "HT1",
 "UHC": "HT1",
+"Pot": "HT1",
+"NethOP": "HT1",
 "SMP": "HT1",
-"Mace": "HT1",
-"NethOP": "LT1",
-"Crystal": "LT1"
+"Sword": "HT1",
+"Axe": "LT1",
+"Mace": "HT1"
 }
 },
 {
 "rank": 2,
 "username": "ItzRealMe",
+"region": "NA",
 "title": "Combat Master",
 "points": 330,
-"skin": {
-"hair": "#3b2314",
-"skin": "#e5b887",
-"accent": "#15803d",
-"visor": "#5c3a21"
-},
 "tiers": {
-"Sword": "HT3",
-"Axe": "HT1",
-"Pot": "HT1",
+"Crystal": "HT1",
 "UHC": "HT1",
-"SMP": "HT1",
-"Mace": "HT1",
-"NethOP": "LT2",
-"Crystal": "LT2"
+"Pot": "HT1",
+"NethOP": "HT1",
+"SMP": "LT1",
+"Sword": "HT3",
+"Axe": "LT1",
+"Mace": "LT1"
 }
 },
 {
 "rank": 3,
 "username": "coldified",
+"region": "EU",
 "title": "Combat Master",
 "points": 326,
-"skin": {
-"hair": "#f8fafc",
-"skin": "#bae6fd",
-"accent": "#0284c7",
-"visor": "#1e293b"
-},
 "tiers": {
-"Sword": "LT1",
-"Axe": "LT3",
-"Pot": "HT1",
+"Crystal": "LT3",
 "UHC": "HT1",
-"SMP": "HT1",
-"Mace": "LT1",
-"NethOP": "LT1",
-"Crystal": "LT2"
+"Pot": "LT1",
+"NethOP": "HT1",
+"SMP": "LT1",
+"Sword": "HT1",
+"Axe": "HT1",
+"Mace": "LT2"
 }
 },
 {
 "rank": 4,
 "username": "Swight",
+"region": "NA",
 "title": "Combat Master",
 "points": 290,
-"skin": {
-"hair": "#111827",
-"skin": "#f8fafc",
-"accent": "#374151",
-"visor": "#f8fafc"
-},
 "tiers": {
-"Sword": "LT3",
-"Axe": "HT1",
-"Pot": "HT1",
-"UHC": "HT1",
+"Crystal": "LT3",
+"UHC": "LT2",
+"Pot": "HT2",
+"NethOP": "LT1",
 "SMP": "HT1",
-"Mace": "HT2",
-"NethOP": "LT2",
-"Crystal": "LT2"
+"Sword": "HT1",
+"Axe": "LT1",
+"Mace": "HT1"
 }
 },
 {
 "rank": 5,
-"username": "janekv",
+"username": "Kylaz",
+"region": "EU",
 "title": "Combat Master",
 "points": 260,
-"skin": {
-"hair": "#18181b",
-"skin": "#71717a",
-"accent": "#27272a",
-"visor": "#f4f4f5"
-},
 "tiers": {
-"Sword": "LT3",
-"Axe": "HT4",
-"Pot": "HT1",
-"UHC": "HT1",
-"SMP": "HT1",
-"Mace": "HT2",
-"NethOP": "LT2",
-"Crystal": "LT2"
+"Crystal": "HT2",
+"UHC": "LT2",
+"Pot": "LT2",
+"NethOP": "HT1",
+"SMP": "HT3",
+"Sword": "LT1",
+"Axe": "HT1",
+"Mace": "LT3"
 }
 },
 {
 "rank": 6,
 "username": "BlvckWlf",
+"region": "EU",
 "title": "Combat Ace",
 "points": 226,
-"skin": {
-"hair": "#0f172a",
-"skin": "#eab308",
-"accent": "#dc2626",
-"visor": "#facc15"
-},
 "tiers": {
-"Sword": "HT3",
-"Axe": "LT3",
+"Crystal": "LT3",
+"UHC": "HT3",
 "Pot": "LT3",
-"UHC": "HT1",
-"SMP": "HT1",
-"Mace": "HT2",
 "NethOP": "LT2",
-"Crystal": "LT2"
+"SMP": "LT2",
+"Sword": "HT3",
+"Axe": "LT2",
+"Mace": "LT2"
 }
 },
 {
-"rank": 6,
-"username": "Kylaz",
-"title": "Combat Ace",
-"points": 226,
-"skin": {
-"hair": "#f9a8d4",
-"skin": "#fbcfe8",
-"accent": "#db2777",
-"visor": "#1f2937"
-},
+"rank": 7,
+"username": "xShatter",
+"region": "NA",
+"title": "Combat Specialist",
+"points": 145,
 "tiers": {
-"Sword": "HT3",
-"Axe": "HT3",
-"Pot": "HT3",
-"UHC": "HT1",
-"SMP": "HT1",
-"Mace": "HT1",
-"NethOP": "LT2",
-"Crystal": null
+"Crystal": "HT3",
+"UHC": "LT2",
+"Pot": "LT3",
+"NethOP": "HT3",
+"SMP": "LT3",
+"Sword": "HT2",
+"Axe": "LT3",
+"Mace": "HT2"
 }
 },
 {
 "rank": 8,
-"username": "ninorc15",
-"title": "Combat Ace",
-"points": 196,
-"skin": {
-"hair": "#090d16",
-"skin": "#ea580c",
-"accent": "#1e293b",
-"visor": "#fb923c"
-},
+"username": "Creuin",
+"region": "AS",
+"title": "Combat Specialist",
+"points": 95,
 "tiers": {
-"Sword": "HT3",
-"Axe": "HT3",
-"Pot": "HT3",
-"UHC": "LT3",
-"SMP": "LT2",
-"Mace": "LT2",
-"NethOP": "LT2",
-"Crystal": "LT2"
-}
-},
-{
-"rank": 9,
-"username": "Lurrn",
-"title": "Combat Ace",
-"points": 186,
-"skin": {
-"hair": "#451a03",
-"skin": "#d97706",
-"accent": "#78350f",
-"visor": "#fef3c7"
-},
-"tiers": {
-"Sword": "LT3",
-"Axe": "LT4",
-"Pot": "HT1",
-"UHC": "HT1",
-"SMP": "HT2",
-"Mace": "LT2",
-"NethOP": null,
-"Crystal": null
-}
-},
-{
-"rank": 10,
-"username": "Arsakha",
-"title": "Combat Ace",
-"points": 177,
-"skin": {
-"hair": "#030712",
-"skin": "#111827",
-"accent": "#1f2937",
-"visor": "#6b7280"
-},
-"tiers": {
-"Sword": "HT3",
-"Axe": "HT3",
-"Pot": "HT3",
-"UHC": "LT3",
+"Crystal": "HT3",
+"UHC": "HT3",
+"Pot": "LT3",
+"NethOP": "HT3",
 "SMP": "LT3",
-"Mace": "LT3",
-"NethOP": "LT3",
-"Crystal": "HT1"
+"Sword": "LT3",
+"Axe": "LT3",
+"Mace": "LT3"
 }
 }
 ]
