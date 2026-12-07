@@ -84,13 +84,13 @@
       "id": "Spear",
       "label": "Spear",
       "icon": "Spear",
-      "iconUrl": "https://mctiers.gg/tier_icons/spear.svg"
+      "iconUrl": "./Spear.png"
     },
     {
       "id": "SpearMace",
       "label": "SpearMace",
       "icon": "SpearMace",
-      "iconUrl": "https://mctiers.gg/tier_icons/spearmace.svg"
+      "iconUrl": "./Spear_mace.png"
     }
   ],
   "gamemodeIcons": {
@@ -136,11 +136,11 @@
     },
     "Spear": {
       "key": "Spear",
-      "url": "https://mctiers.gg/tier_icons/spear.svg"
+      "url": "./Spear.png"
     },
     "SpearMace": {
       "key": "SpearMace",
-      "url": "https://mctiers.gg/tier_icons/spearmace.svg"
+      "url": "./Spear_mace.png"
     }
   },
   "overallGamemodeOrder": [
