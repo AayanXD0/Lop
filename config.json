@@ -1,212 +1,172 @@
 {
-"siteTitle": "Rix-Tiers",
-"site": {
-"name": "Rix-Tiers",
-"logoUrl": "./onemirror",
-"logoFallbackUrls": [
-"./onemirror.png",
-"./onemirror.svg",
-"./onemirror.webp",
-"./Ctiers-11-23-2026.png"
-],
-"discordGifUrl": "./72024-discord.gif",
-"serverIp": "playmctiers.com",
-"discordUrl": "https://discord.gg/mctiers",
-"totalRankedPlayers": 8,
-"rankedGamemodeCount": 8,
-"defaultTab": "Overall"
-},
-"tabs": [
-{ "id": "Overall", "label": "Overall", "icon": "Trophy", "iconUrl": "https://mctiers.gg/tier_icons/overall.svg" },
-{ "id": "LTMs", "label": "LTMs", "icon": "Sparkles", "iconUrl": "https://mctiers.gg/tier_icons/2v2.svg" },
-{ "id": "Crystal", "label": "Crystal", "icon": "Crystal", "iconUrl": "https://mctiers.gg/tier_icons/vanilla.svg" },
-{ "id": "UHC", "label": "UHC", "icon": "UHC", "iconUrl": "https://mctiers.gg/tier_icons/uhc.svg" },
-{ "id": "Pot", "label": "Pot", "icon": "Pot", "iconUrl": "https://mctiers.gg/tier_icons/pot.svg" },
-{ "id": "NethOP", "label": "NethOP", "icon": "NethOP", "iconUrl": "https://mctiers.gg/tier_icons/nethop.svg" },
-{ "id": "SMP", "label": "SMP", "icon": "SMP", "iconUrl": "https://mctiers.gg/tier_icons/smp.svg" },
-{ "id": "Sword", "label": "Sword", "icon": "Sword", "iconUrl": "https://mctiers.gg/tier_icons/sword.svg" },
-{ "id": "Axe", "label": "Axe", "icon": "Axe", "iconUrl": "https://mctiers.gg/tier_icons/axe.svg" },
-{ "id": "Mace", "label": "Mace", "icon": "Mace", "iconUrl": "https://mctiers.gg/tier_icons/mace.svg" }
-],
-"gamemodeIcons": {
-"Overall": { "key": "Trophy", "url": "https://mctiers.gg/tier_icons/overall.svg" },
-"LTMs": { "key": "Sparkles", "url": "https://mctiers.gg/tier_icons/2v2.svg" },
-"Crystal": { "key": "Crystal", "url": "https://mctiers.gg/tier_icons/vanilla.svg" },
-"UHC": { "key": "UHC", "url": "https://mctiers.gg/tier_icons/uhc.svg" },
-"Pot": { "key": "Pot", "url": "https://mctiers.gg/tier_icons/pot.svg" },
-"NethOP": { "key": "NethOP", "url": "https://mctiers.gg/tier_icons/nethop.svg" },
-"SMP": { "key": "SMP", "url": "https://mctiers.gg/tier_icons/smp.svg" },
-"Sword": { "key": "Sword", "url": "https://mctiers.gg/tier_icons/sword.svg" },
-"Axe": { "key": "Axe", "url": "https://mctiers.gg/tier_icons/axe.svg" },
-"Mace": { "key": "Mace", "url": "https://mctiers.gg/tier_icons/mace.svg" }
-},
-"overallGamemodeOrder": [
-"Sword",
-"Axe",
-"Pot",
-"UHC",
-"SMP",
-"Mace",
-"NethOP",
-"Crystal"
-],
-"ranks": [
-{ "name": "Rookie", "minPoints": 0, "icon": "🌱", "badgeUrl": "https://mctiers.gg/titles/rookie.svg" },
-{ "name": "Combat Novice", "minPoints": 10, "icon": "🗡️", "badgeUrl": "https://mctiers.gg/titles/combat_novice.svg" },
-{ "name": "Combat Cadet", "minPoints": 30, "icon": "🛡️", "badgeUrl": "https://mctiers.gg/titles/combat_cadet.svg" },
-{ "name": "Combat Specialist", "minPoints": 75, "icon": "⚔️", "badgeUrl": "https://mctiers.gg/titles/combat_specialist.svg" },
-{ "name": "Combat Ace", "minPoints": 150, "icon": "🏅", "badgeUrl": "https://mctiers.gg/titles/combat_ace.svg" },
-{ "name": "Combat Master", "minPoints": 250, "icon": "🔥", "badgeUrl": "https://mctiers.gg/titles/combat_master.webp" },
-{ "name": "Combat Grandmaster", "minPoints": 400, "icon": "👑", "badgeUrl": "https://mctiers.gg/titles/combat_grandmaster.webp" }
-],
-"tierPoints": {
-"HT1": 60,
-"LT1": 45,
-"HT2": 30,
-"LT2": 20,
-"HT3": 10,
-"LT3": 6,
-"HT4": 4,
-"LT4": 3,
-"HT5": 2,
-"LT5": 1
-},
-"players": [
-{
-"rank": 1,
-"username": "Marlowww",
-"region": "NA",
-"title": "Combat Grandmaster",
-"points": 450,
-"tiers": {
-"Crystal": "HT1",
-"UHC": "HT1",
-"Pot": "HT1",
-"NethOP": "HT1",
-"SMP": "HT1",
-"Sword": "HT1",
-"Axe": "LT1",
-"Mace": "HT1"
-}
-},
-{
-"rank": 2,
-"username": "ItzRealMe",
-"region": "NA",
-"title": "Combat Master",
-"points": 330,
-"tiers": {
-"Crystal": "HT1",
-"UHC": "HT1",
-"Pot": "HT1",
-"NethOP": "HT1",
-"SMP": "LT1",
-"Sword": "HT3",
-"Axe": "LT1",
-"Mace": "LT1"
-}
-},
-{
-"rank": 3,
-"username": "coldified",
-"region": "EU",
-"title": "Combat Master",
-"points": 326,
-"tiers": {
-"Crystal": "LT3",
-"UHC": "HT1",
-"Pot": "LT1",
-"NethOP": "HT1",
-"SMP": "LT1",
-"Sword": "HT1",
-"Axe": "HT1",
-"Mace": "LT2"
-}
-},
-{
-"rank": 4,
-"username": "Swight",
-"region": "NA",
-"title": "Combat Master",
-"points": 290,
-"tiers": {
-"Crystal": "LT3",
-"UHC": "LT2",
-"Pot": "HT2",
-"NethOP": "LT1",
-"SMP": "HT1",
-"Sword": "HT1",
-"Axe": "LT1",
-"Mace": "HT1"
-}
-},
-{
-"rank": 5,
-"username": "Kylaz",
-"region": "EU",
-"title": "Combat Master",
-"points": 260,
-"tiers": {
-"Crystal": "HT2",
-"UHC": "LT2",
-"Pot": "LT2",
-"NethOP": "HT1",
-"SMP": "HT3",
-"Sword": "LT1",
-"Axe": "HT1",
-"Mace": "LT3"
-}
-},
-{
-"rank": 6,
-"username": "BlvckWlf",
-"region": "EU",
-"title": "Combat Ace",
-"points": 226,
-"tiers": {
-"Crystal": "LT3",
-"UHC": "HT3",
-"Pot": "LT3",
-"NethOP": "LT2",
-"SMP": "LT2",
-"Sword": "HT3",
-"Axe": "LT2",
-"Mace": "LT2"
-}
-},
-{
-"rank": 7,
-"username": "xShatter",
-"region": "NA",
-"title": "Combat Specialist",
-"points": 145,
-"tiers": {
-"Crystal": "HT3",
-"UHC": "LT2",
-"Pot": "LT3",
-"NethOP": "HT3",
-"SMP": "LT3",
-"Sword": "HT2",
-"Axe": "LT3",
-"Mace": "HT2"
-}
-},
-{
-"rank": 8,
-"username": "Creuin",
-"region": "AS",
-"title": "Combat Specialist",
-"points": 95,
-"tiers": {
-"Crystal": "HT3",
-"UHC": "HT3",
-"Pot": "LT3",
-"NethOP": "HT3",
-"SMP": "LT3",
-"Sword": "LT3",
-"Axe": "LT3",
-"Mace": "LT3"
-}
-}
-]
+  "siteTitle": "Rix-Tiers",
+  "site": {
+    "name": "Rix-Tiers",
+    "logoUrl": "./onemirror",
+    "logoFallbackUrls": [
+      "./onemirror.png",
+      "./onemirror.svg",
+      "./onemirror.webp",
+      "./Ctiers-11-23-2026.png"
+    ],
+    "infoIconUrl": "./522365-whiteinformationcircleicon_2.png",
+    "discordGifUrl": "https://www.rixtiers.bond/72024-discord.gif",
+    "serverIp": "example.com",
+    "liveServerHost": "sgp1.play2free.cc",
+    "liveServerPort": 21141,
+    "discordUrl": "https://discord.gg/mctiers",
+    "totalRankedPlayers": 0,
+    "rankedGamemodeCount": 10,
+    "defaultTab": "Overall"
+  },
+  "tabs": [
+    {
+      "id": "Overall",
+      "label": "Overall",
+      "icon": "Trophy",
+      "iconUrl": "https://mctiers.gg/tier_icons/overall.svg"
+    },
+    {
+      "id": "LTMs",
+      "label": "LTMs",
+      "icon": "Sparkles",
+      "iconUrl": "https://mctiers.gg/tier_icons/2v2.svg"
+    },
+    {
+      "id": "Crystal",
+      "label": "Crystal",
+      "icon": "Crystal",
+      "iconUrl": "https://mctiers.gg/tier_icons/vanilla.svg"
+    },
+    {
+      "id": "UHC",
+      "label": "UHC",
+      "icon": "UHC",
+      "iconUrl": "https://mctiers.gg/tier_icons/uhc.svg"
+    },
+    {
+      "id": "Pot",
+      "label": "Pot",
+      "icon": "Pot",
+      "iconUrl": "https://mctiers.gg/tier_icons/pot.svg"
+    },
+    {
+      "id": "NethOP",
+      "label": "NethOP",
+      "icon": "NethOP",
+      "iconUrl": "https://mctiers.gg/tier_icons/nethop.svg"
+    },
+    {
+      "id": "SMP",
+      "label": "SMP",
+      "icon": "SMP",
+      "iconUrl": "https://mctiers.gg/tier_icons/smp.svg"
+    },
+    {
+      "id": "Sword",
+      "label": "Sword",
+      "icon": "Sword",
+      "iconUrl": "https://mctiers.gg/tier_icons/sword.svg"
+    },
+    {
+      "id": "Axe",
+      "label": "Axe",
+      "icon": "Axe",
+      "iconUrl": "https://mctiers.gg/tier_icons/axe.svg"
+    },
+    {
+      "id": "Mace",
+      "label": "Mace",
+      "icon": "Mace",
+      "iconUrl": "https://mctiers.gg/tier_icons/mace.svg"
+    },
+    {
+      "id": "Spear",
+      "label": "Spear",
+      "icon": "Spear",
+      "iconUrl": "https://mctiers.gg/tier_icons/spear.svg"
+    },
+    {
+      "id": "SpearMace",
+      "label": "SpearMace",
+      "icon": "SpearMace",
+      "iconUrl": "https://mctiers.gg/tier_icons/spearmace.svg"
+    }
+  ],
+  "gamemodeIcons": {
+    "Overall": {
+      "key": "Trophy",
+      "url": "https://mctiers.gg/tier_icons/overall.svg"
+    },
+    "LTMs": {
+      "key": "Sparkles",
+      "url": "https://mctiers.gg/tier_icons/2v2.svg"
+    },
+    "Crystal": {
+      "key": "Crystal",
+      "url": "https://mctiers.gg/tier_icons/vanilla.svg"
+    },
+    "UHC": {
+      "key": "UHC",
+      "url": "https://mctiers.gg/tier_icons/uhc.svg"
+    },
+    "Pot": {
+      "key": "Pot",
+      "url": "https://mctiers.gg/tier_icons/pot.svg"
+    },
+    "NethOP": {
+      "key": "NethOP",
+      "url": "https://mctiers.gg/tier_icons/nethop.svg"
+    },
+    "SMP": {
+      "key": "SMP",
+      "url": "https://mctiers.gg/tier_icons/smp.svg"
+    },
+    "Sword": {
+      "key": "Sword",
+      "url": "https://mctiers.gg/tier_icons/sword.svg"
+    },
+    "Axe": {
+      "key": "Axe",
+      "url": "https://mctiers.gg/tier_icons/axe.svg"
+    },
+    "Mace": {
+      "key": "Mace",
+      "url": "https://mctiers.gg/tier_icons/mace.svg"
+    },
+    "Spear": {
+      "key": "Spear",
+      "url": "https://mctiers.gg/tier_icons/spear.svg"
+    },
+    "SpearMace": {
+      "key": "SpearMace",
+      "url": "https://mctiers.gg/tier_icons/spearmace.svg"
+    }
+  },
+  "overallGamemodeOrder": [
+    "Sword",
+    "Axe",
+    "Pot",
+    "UHC",
+    "SMP",
+    "Mace",
+    "Spear",
+    "SpearMace",
+    "NethOP",
+    "Crystal"
+  ],
+  "tierPoints": {
+    "HT1": 60,
+    "LT1": 45,
+    "HT2": 30,
+    "LT2": 20,
+    "HT3": 10,
+    "LT3": 6,
+    "HT4": 4,
+    "LT4": 3,
+    "HT5": 2,
+    "LT5": 1
+  },
+  "players": [],
+  "events": []
 }
